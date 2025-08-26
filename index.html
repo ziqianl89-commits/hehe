@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+        <title>Explore Our Street Food</title>
+        <style>
+            body{
+                margin: 0;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background-color: #b8b4b471;
+                color: #333;
+            }
+
+            header{
+                text-align: center;
+                padding: 15px 40px;
+                background: #f76d31;
+                color: white;
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+                transition: all 0.3s ease;
+            }
+            header.sticky{
+                background: #000000;
+                padding: 10px 40px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            }
+
+            header h1{
+                margin: 0;
+                font-size: 2.5rem;
+            }
+
+            nav {
+                margin-top: 15px;
+            }
+
+            nav ul{
+                list-style: none;
+                display: flex;
+                justify-content: center;
+                gap: 30px;
+                margin: 0;
+                padding: 0;
+            }
+
+            nav a{
+                color: white;
+                text-decoration: none;
+                font-weight: bold;
+            }
+
+            nav a:hover{
+                text-decoration: underline;
+            }
+
+            nav a.active {
+                text-decoration: underline;
+                color: yellow;
+            }
+
+            .hero{
+                background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1500&q=80://images.unsplash.com/photo-1600891964599-f61ba0e24092?') no-repeat center/cover;
+                height: 60vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                color: white;
+            }
+            .hero h2{
+                font-size: 3rem;
+                background: rgba(0, 0, 0, 0.5);
+                padding: 15px 30px;
+                border-radius: 10px;
+            }
+
+            .carousel-section {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                max-width: 1200px;
+                margin: 60px auto;
+                gap: 30px;
+                padding: 0 20px;
+            }
+
+            .carousel {
+                position: relative;
+                flex: 1;
+                overflow: hidden;
+                border-radius: 15px;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+                max-width: 600px;
+            }
+
+            .slides {
+                display: flex;
+                transition: transform 0.6s ease-in-out;
+            }
+
+            .slides img {
+                width: 100%;
+                flex-shrink: 0;
+                border-radius: 15px;
+            }
+
+            .prev, .next {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                background-color: rgba(0, 0, 0, 0.5);
+                color: white;
+                border: none;
+                padding: 10px 15px;
+                cursor: pointer;
+                border-radius: 50%;
+            }
+
+            .prev { left: 10px;}
+            .next { right: 10px;}
+            .prev:hover, .next:hover { background-color: rgba(0, 0, 0, 0.8);}
+
+            .carousel-text {
+                font-family: 'Dancing Script', cursive;
+                font-size: 28px;
+                font-weight: normal;
+                color: #333;
+                line-height: 1.6;
+                text-align: center;
+            }
+
+            .carousel-text h2 {
+                line-height: 1.8;
+            }
+
+            .section{
+                padding: 50px 40px;
+                text-align: center;
+            }
+            .section h3{
+                font-size: 2rem;
+                margin-bottom: 20px;
+            }
+            .cards{
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            .card{
+                background: #fff3e0;
+                border-radius: 15px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                overflow: hidden;
+                transition: transform 0.3s;
+            }
+            .card:hover{
+                transform: scale(1.05);
+            }
+            .card img{
+                width: 100%;
+                height: 300px;
+                object-fit: cover;
+            }
+            .card h4{
+                margin: 15px;
+                font-size: 1.2rem;
+            }
+            footer{
+                background: #333;
+                color: white;
+                text-align: center;
+                margin-top: 40px;
+                padding: 20px;
+                position: relative;
+            }
+            .back-to-top{
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: #ff7043;
+                color: white;
+                padding: 10px 15px;
+                border-radius: 50%;
+                text-decoration: none;
+                font-size: 1.2rem;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+                transition: background 0.3s;
+                display: none;
+            }
+            .back-to-top:hover{
+                background: #e64a19;
+            }
+            .back-to-top.show {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            @media (max-width: 768px) {
+                nav ul {
+                    flex-direction: column;
+                    background: #ff7034;
+                    position: absolute;
+                    top: 60px;
+                    left: 0;
+                    width: 100%;
+                    display: none;
+                    padding: 20px 0;
+                }
+                nav ul.show {
+                    display: flex;
+                }
+                .menu-toggle{
+                    display: block;
+                    cursor: pointer;
+                    font-size: 1.5rem;
+                    color: white;
+                }
+            }
+            @media (min-width: 769px) {
+                .menu-toggle {
+                    display: none;
+                }
+            }
+        </style>
+        <script>
+            window.addEventListener("DOMContentLoaded", () => {
+                let loggedInLocal = localStorage.getItem("loggedIn");
+                let loggedInSession = sessionStorage.getItem("loggedIn");
+
+                if(loggedInLocal !== "true" && loggedInSession !== "true") {
+                    alert("Please login first!");
+                    window.location.href = "register & login.html";
+                }
+
+                const currentPage = decodeURIComponent(window.location.pathname.split("/").pop().toLowerCase());
+
+                document.querySelectorAll("nav a").forEach(link => {
+                    const href = link.getAttribute("href").toLowerCase();
+                    if (href === currentPage ) {
+                        link.classList.add("active");
+                        link.addEventListener("click", (e) => {
+                            e.preventDefault();
+                        });
+                    }
+                });
+            });
+        </script>
+    </head>
+    <body>
+        <header id="top">
+            <h1>🍴 EXPLORE OUR STREET FOOD</h1>
+            <nav>
+                <div class="menu-toggle">☰</div>
+                <ul>
+                    <li><a href="home page.html">Home</a></li>
+                    <li><a href="top food.html">Top 3 Food of Malaysia </a></li>
+                    <li><a href="Dining_Out_Tips.html">Dining Out Tips</a></li>
+                    <li><a href="Malaysia Food.html">Malaysian Dining Culture Guide</a></li>
+                    <li><a href="Michelin.html">Michelin Restaurant</a></li>
+                    <li><a href="Non-Michelin.html">Non Michelin Restaurant</a></li>
+                    <li><a href="Food.html">Food Community</a></li>
+                    <li><a href="AboutUs.html">About Us</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h2>Discover the Taste of Malaysia</h2>
+        </section>
+
+        <div class="carousel-section">
+            <div class="carousel" id="carousel1">
+                <div class="slides">
+                    <img src="images/Street Food 1.jpg" alt="Street Food 1">
+                    <img src="images/Street Food 2.jpg" alt="Street Food 2">
+                    <img src="images/Street Food 3.jpg" alt="Street Food 3">
+                    <img src="images/Street Food 4.jpg" alt="Street Food 4">
+                    <img src="images/Street Food 5.jpg" alt="Street Food 5">
+                </div>
+                <button class="prev" onclick="moveSlide('carousel1', -1)">❮</button>
+                <button class="next" onclick="moveSlide('carousel1', 1)">❯</button>
+            </div>
+            <div class="carousel-text">
+                <p>“Food is the spice of life, <br>
+                    making the ordinary days flavorful”</p>
+            </div>
+        </div>
+
+        <div class="carousel-section">
+            <div class="carousel-text">
+                <p>“Food is not just about taste— <br>
+                    it is a story of culture, love, <br>
+                    and connection on every plate.”</p>
+            </div>
+            <div class="carousel" id="carousel2">
+                <div class="slides">
+                    <img src="images/Street Food 6.jpg" alt="Street Food 6">
+                    <img src="images/Street Food 7.jpg" alt="Street Food 7">
+                    <img src="images/Street Food 8.jpg" alt="Street Food 8">
+                    <img src="images/Street Food 9.jpg" alt="Street Food 9">
+                    <img src="images/Street Food 10.jpg" alt="Street Food 10">
+                </div>
+                <button class="prev" onclick="moveSlide('carousel2', -1)">❮</button>
+                <button class="next" onclick="moveSlide('carousel2', 1)">❯</button>
+            </div>
+        </div>
+
+        <section class="section">
+            <h3>Top 3 Street Food in Malaysia</h3>
+            <div class="cards">
+                <div class="card">
+                    <img src="images/charkwayteow.jpg" alt="CharKwoyTeow">
+                    <h4>Char Kway Teow</h4>
+                </div>
+                <div class="card">
+                    <img src="images/satay.webp" alt="Satay">
+                    <h4>Satay</h4>
+                </div>
+                <div class="card">
+                    <img src="images/roticanai.webp" alt="RotiCanai">
+                    <h4>Roti Canai</h4>
+                </div>
+            </div>
+            
+        </section>
+
+        <footer>
+            <p>© 2025 Explore Our Street Food | Follow us on 🍔 IG 🍜 FB 🍕 TikTok</p>
+        </footer>
+
+        <a href="#" id="backToTop" class="back-to-top">Back to Top</a>
+
+        <script>
+            //Sticky Header
+            window.addEventListener("scroll", () => {
+            const header = document.querySelector("header");
+            header.classList.toggle("sticky", window.scrollY > 50);
+            });
+
+            const menuToggle = document.querySelector(".menu-toggle");
+            const navLinks = document.querySelector("nav ul");
+            if (menuToggle) {
+                menuToggle.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    navLinks.classList.toggle("show");
+                });
+            }
+
+            document.addEventListener("click", (e) => {
+                if (navLinks.classList.contains("show") && !navLinks.contains(e.target) && e.target !== menuToggle) {
+                    navLinks.classList.remove("show");
+                }
+            });
+
+            navLinks.querySelectorAll("a").forEach(link => {
+                link.addEventListener("click", () => {
+                    navLinks.classList.remove("show");
+                });
+            });
+
+            // Back to Top
+            const backToTop = document.getElementById("backToTop");
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 100) {
+                    backToTop.classList.add("show");
+                } else {
+                    backToTop.classList.remove("show");
+                }
+            });
+            backToTop.addEventListener("click", (e) => {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            });
+
+            const carousels = {};
+            function initCarousel(id) {
+                const carousel = document.getElementById(id);
+                const slidesContainer = carousel.querySelector(".slides");
+                const slides = carousel.querySelectorAll(".slides img");
+                const totalSlides = slides.length;
+
+                const firstClone = slides[0].cloneNode(true);
+                const lastClone = slides[totalSlides -1].cloneNode(true);
+                slidesContainer.appendChild(firstClone);
+                slidesContainer.insertBefore(lastClone, slidesContainer.firstChild);
+
+                const newSlides = carousel.querySelectorAll(".slides img");
+                const slideCount = newSlides.length;
+                let index = 1;
+                let interval;
+
+                slidesContainer.style.transform = `translateX(-${index * 100}%)`;
+
+                function moveTo(newIndex) {
+                    index = newIndex;
+                    slidesContainer.style.transition = "transform 0.6s ease-in-out";
+                    slidesContainer.style.transform = `translateX(-${index * 100}%)`;
+
+                    slidesContainer.addEventListener("transitionend", function reset() {
+                        if(newSlides[index].isSameNode(firstClone)) {
+                            slidesContainer.style.transition = "none";
+                            index = 1;
+                            slidesContainer.style.transform = `translateX(-${index * 100}%)`;
+                        }
+                        if (newSlides[index].isSameNode(lastClone)) {
+                            slidesContainer.style.transition = "none";
+                            index = totalSlides;
+                            slidesContainer.style.transform = `translateX(-${index * 100}%)`;
+                        }
+                        slidesContainer.removeEventListener("transitionend", reset);
+                    });
+                }
+
+                function next() {
+                    moveTo(index + 1);
+                }
+                function prev() {
+                    moveTo(index - 1);
+                }
+
+                function startAutoPlay() {
+                    interval = setInterval(next, 3000);
+                }
+                function resetAutoPlay () {
+                    clearInterval(interval);
+                    startAutoPlay();
+                }
+
+                carousel.querySelector(".next").addEventListener("click", () => {
+                    next();
+                    resetAutoPlay();
+                });
+                carousel.querySelector(".prev").addEventListener("click", () => {
+                    prev();
+                    resetAutoPlay();
+                });
+
+                startAutoPlay();
+
+                carousels[id] = { moveTo, next, prev, resetAutoPlay };
+            }
+                
+            window.onload = function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+                initCarousel('carousel1');
+                initCarousel('carousel2');
+            }
+        </script>
+
+    </body>
+</html>

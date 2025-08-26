@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nasi Lemak Recipe</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: lightgrey;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            margin-top: 20px;
+            width: 90%;
+            max-width: 1200px;
+        }
+
+        .recipe-image {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        .recipe-content {
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: black;
+            font-weight: 600;
+        }
+
+        h2 {
+            color: red;
+            font-weight: 600;
+            border-bottom: 2px solid red;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            line-height: 1.6;
+            color: grey;
+            font-size: 16px;
+        }
+
+        .recipe-details {
+            display: flex;
+            flex-direction: row;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .recipe-column {
+            flex: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <h1>Nasi Lemak</h1>
+
+        <div class="content-area">
+            <img class="recipe-image" src="images/Nasi_Lemak.jpg" alt="Nasi Lemak">Nasi Lemak
+
+            <div class="recipe-content">
+                <div class="recipe-details">
+                    <div class="recipe-column">
+                        <h2>Ingredients (1 serving, non-halal)</h2>
+                        <p>
+                            Ingredients:(1 serving)
+                            <br>
+                            1) ½ cup rice
+                            <br>
+                            2) 100ml coconut milk
+                            <br>
+                            3) 1 pandan leaf (knotted)
+                            <br>
+                            4) 1 boiled egg
+                            <br>
+                            5) 2 tbsp fried anchovies
+                            <br>
+                            6) 2 tbsp peanuts
+                            <br>
+                            7) 2 cucumber slices
+                            <br>
+                            * Sambal: Blend 2 dried chilies (soaked), 1 shallot, ½ garlic clove, tiny belacan, then fry
+                            with ½ tsp tamarind juice, 1 tsp sugar, pinch salt.
+                        </p>
+                    </div>
+                    <div class="recipe-column">
+                        <h2>Steps</h2>
+                        <p>
+                            1) Wash rice, cook with coconut milk, pandan, and a little salt.
+                            <br>
+                            2) Make sambal by frying blended paste, add tamarind, sugar, salt until thick.
+                            <br>
+                            3) Serve rice with sambal, egg, anchovies, peanuts, cucumber.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

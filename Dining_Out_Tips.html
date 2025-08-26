@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malaysian Dining Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, black, dimgray);
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 15px 40px;
+            background: #f76d31;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.sticky {
+            background: #000000;
+            padding: 10px 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        nav a.active {
+            text-decoration: underline;
+            color: yellow;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                background: #ff7034;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                display: none;
+                padding: 20px 0;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+                cursor: pointer;
+                font-size: 1.5rem;
+                color: white;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .menu-toggle {
+                display: none;
+            }
+        }
+
+        .header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('Dining.jpeg') no-repeat center center/cover;
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin: 0;
+            text-shadow: 2px 2px 4px black;
+        }
+
+        .header h4 {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 10px auto 0;
+            font-style: italic;
+        }
+
+        .content {
+            max-width: 800px;
+            margin: auto;
+            background: black;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            margin-top: -50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h2 {
+            color: yellow;
+            margin-top: 40px;
+            font-size: 1.8rem;
+            position: relative;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 15px;
+            padding-left: 1.5em;
+            position: relative;
+        }
+
+        li::before {
+            content: "•";
+            color: red;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        strong {
+            color: yellow;
+            font-weight: bold;
+        }
+
+        .section-separator {
+            margin-top: 30px;
+            border-top: 1px solid darkgray;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Header -->
+    <header id="top">
+        <h1>🍴 Malaysian Dining Guide</h1>
+        <div class="menu-toggle">☰</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="top food.html">Top 3 Food of Malaysia</a></li>
+                <li><a href="Dining_Out_Tips.html">Dining Out Tips</a></li>
+                <li><a href="Malaysia Food.html">Malaysian Dining Culture Guide</a></li>
+                <li><a href="Michelin.html">Michelin Restaurant</a></li>
+                <li><a href="Non-Michelin.html">Non Michelin Restaurant</a></li>
+                <li><a href="Food.html">Food Community</a></li>
+                <li><a href="AboutUs.html">About Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Header -->
+    <div class="header">
+        <div class="header-content">
+            <h1>Malaysian Dining Culture Guide</h1>
+            <h4>Savour the rich flavors and vibrant traditions of Malaysia's most iconic dishes.</h4>
+        </div>
+    </div>
+
+    <div class="content">
+        <h2>General Dining Culture in Malaysia</h2>
+        <ul>
+            <li><strong>Diverse cuisine:</strong> You'll find Malay, Chinese, Indian, and fusion food everywhere — each with different dining styles.</li>
+            <li><strong>Open-air restaurants</strong> (mamak stalls, kopitiams, hawker centres) are very common and casual. Don't expect fine dining etiquette here — it's more about enjoying food and atmosphere.</li>
+            <li><strong>Air-conditioned restaurants</strong> (cafés, Western, fine dining) tend to be pricier, with service charges and tax.</li>
+        </ul>
+
+        <div class="section-separator"></div>
+
+        <h2>Money & Payment</h2>
+        <ul>
+            <li><strong>Cash is king</strong> at hawker stalls, night markets (pasar malam), and smaller shops.</li>
+            <li><strong>E-wallets</strong> (GrabPay, Touch 'n Go, Boost, DuitNow QR) are widely accepted in cities.</li>
+            <li><strong>Credit/debit cards</strong> are fine in malls, chain restaurants, and higher-end places.</li>
+            <li><strong>Tipping is not expected</strong> — some places charge a 10% service fee.</li>
+        </ul>
+
+        <div class="section-separator"></div>
+
+        <h2>Ordering & Eating</h2>
+        <ul>
+            <li>At hawker centres / food courts, order directly from the stall and give your table number; food will be delivered.</li>
+            <li>At mamak stalls (Indian-Muslim eateries), you can sit and call the waiter over — they usually take orders verbally without a menu.</li>
+            <li><strong>Sharing dishes</strong> ("family style") is common in Malay & Chinese restaurants. Indian banana leaf rice is also communal.</li>
+            <li>Don't be shy to ask for “less spicy” if you're not used to Malaysian chili heat.</li>
+        </ul>
+
+        <div class="section-separator"></div>
+
+        <h2>Halal & Non-Halal</h2>
+        <ul>
+            <li><strong>Halal</strong> (no pork, no alcohol) is important in Malay/Muslim dining.</li>
+            <li>Chinese restaurants often serve pork and sometimes alcohol.</li>
+            <li>Indian Muslim (mamak) places are halal. Indian Hindu restaurants usually vegetarian or no beef.</li>
+            <li>Look for “Halal” logo if you need assurance.</li>
+        </ul>
+
+        <div class="section-separator"></div>
+
+        <h2>Drinks & Water</h2>
+        <ul>
+            <li><strong>Teh tarik</strong> (pulled milk tea), <strong>kopi</strong> (coffee), and <strong>Milo</strong> are national favourites.</li>
+            <li>Ice in drinks is generally safe in cities.</li>
+            <li>Bottled water is cheap if you're unsure.</li>
+        </ul>
+
+        <div class="section-separator"></div>
+
+        <h2>Dining Etiquette</h2>
+        <ul>
+            <li>At casual eateries, don't wait to be seated — just grab a table.</li>
+            <li>At Chinese meals, it's polite to let elders take food first.</li>
+            <li>Using right hand only when eating with hands (Malay & Indian tradition).</li>
+            <li>Leaving a little food on your plate is okay; finishing everything is also fine.</li>
+        </ul>
+
+        <div class="section-separator"></div>
+
+        <h2>Peak Hours</h2>
+        <ul>
+            <li><strong>Lunch:</strong> 12-2 pm (crowded).</li>
+            <li><strong>Dinner:</strong> 7-9 pm.</li>
+            <li>Popular places may have queues — some stalls sell out early.</li>
+        </ul>
+
+    </div>
+
+    <script>
+        // Sticky header
+        window.addEventListener("scroll", () => {
+            const header = document.querySelector("header");
+            header.classList.toggle("sticky", window.scrollY > 50);
+        });
+
+        // Mobile nav toggle
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navLinks = document.querySelector("nav ul");
+        menuToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            navLinks.classList.toggle("show");
+        });
+
+        document.addEventListener("click", (e) => {
+            if(navLinks.classList.contains("show") && !navLinks.contains(e.target) && e.target !== menuToggle) {
+                navLinks.classList.remove("show");
+            }
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("show");
+            });
+        });
+
+        const currentPage = decodeURIComponent(window.location.pathname.split("/").pop().toLowerCase());
+        document.querySelectorAll("nav a").forEach(link => {
+            if (link.getAttribute("href").toLowerCase() === currentPage) {
+                link.classList.add("active");
+            }
+        });
+    </script>
+
+</body>
+
+</html>

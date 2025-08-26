@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michelin restaurant in Malaysia</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .category {
+      max-width: 1000px;
+      margin: auto;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .category h2 {
+      text-align: center;
+      color: #d62828;
+      margin-bottom: 30px;
+    }
+    .restaurant-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .restaurant {
+      width: 220px;
+      text-align: center;
+    }
+    .restaurant img {
+      width: 220px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .restaurant-name {
+      margin-top: 10px;
+      font-size: 1em;
+      font-weight: bold;
+      color: #333;
+    }
+    a {
+      text-decoration: none;
+    }
+    @media (max-width: 600px) {
+      .restaurant {
+        width: 100%;
+      }
+      .restaurant img {
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+
+      background: repeating-linear-gradient(
+        135deg,
+        #ffb3ba,
+        #ffb3ba 4px,
+        #bae1ff 4px,
+        #bae1ff 8px,
+        #baffc9 8px,
+        #baffc9 12px,
+        #ffffba 12px,
+        #ffffba 16px,
+        #ffdfba 16px,
+        #ffdfba 20px
+      );
+      opacity: 0.5; /* softer look */
+    }
+
+    header {
+      text-align: center;
+      padding: 15px 40px;
+      background: #f76d31;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    header.sticky {
+      background: #000000;
+      padding: 10px 40px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Navigation Bar Styling */
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover,
+    nav a.active {
+      text-decoration: underline;
+      color: yellow;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        background: #ff7034;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        display: none;
+        padding: 20px 0;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+        cursor: pointer;
+        font-size: 1.5rem;
+        color: white;
+      }
+    }
+
+    @media (min-width: 769px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+  </style>
+</head>
+<body>
+    <header id="top">
+        <h1>🍴 EXPLORE OUR STREET FOOD</h1>
+        <div class="menu-toggle">☰</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="top food.html">Top 3 Food of Malaysia</a></li>
+                <li><a href="Dining_Out_Tips.html">Dining Out Tips</a></li>
+                <li><a href="Malaysia Food.html">Malaysian Dining Culture Guide</a></li>
+                <li><a href="Michelin.html">Michelin Restaurant</a></li>
+                <li><a href="Non-Michelin.html">Non Michelin Restaurant</a></li>
+                <li><a href="Food.html">Food Community</a></li>
+                <li><a href="AboutUs.html">About Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+  <div class="category">
+    <h2>Michelin - Chinese Cuisine</h2>
+    <div class="restaurant-grid">
+
+      <div class="restaurant">
+        <a href="https://guide.michelin.com/my/en/pulau-pinang/my-george-town/restaurant/lum-lai-duck-meat-koay-teow-th-ng" target="_blank">
+          <img src="images/image1.jpg" alt="Lum Lai Duck Meat Koay Teow Th'ng">
+        </a>
+        <div class="restaurant-name">Lum Lai Duck Meat Koay Teow Th'ng</div>
+      </div>
+
+      <div class="restaurant">
+        <a href="https://guide.michelin.com/my/en/pulau-pinang/my-george-town/restaurant/penang-road-famous-jin-kor-char-kuey-teow" target="_blank">
+          <img src="images/image2.jpg" alt="Penang Road Famous Jin Kor Char Kuey Teow">
+        </a>
+        <div class="restaurant-name">Penang Road Famous Jin Kor Char Kuey Teow</div>
+      </div>
+
+      <div class="restaurant">
+        <a href="https://guide.michelin.com/my/en/pulau-pinang/my-george-town/restaurant/bridge-street-prawn-noodle" target="_blank">
+          <img src="images/image4.jpg" alt="Bridge Street Prawn Noodle">
+        </a>
+        <div class="restaurant-name">Bridge Street Prawn Noodle</div>
+      </div>
+
+      <div class="restaurant">
+        <a href="https://guide.michelin.com/my/en/pulau-pinang/seberang-perai/restaurant/bm-cathay-pancake" target="_blank">
+          <img src="images/image5.jpg" alt="BM Cathay Pancake">
+        </a>
+        <div class="restaurant-name">BM Cathay Pancake</div>
+      </div>
+
+      <div class="restaurant">
+        <a href="https://guide.michelin.com/my/en/pulau-pinang/my-george-town/restaurant/jawi-house" target="_blank">
+          <img src="images/image7.jpg" alt="Jawi House">
+        </a>
+        <div class="restaurant-name">Jawi House</div>
+      </div>
+
+      <div class="restaurant">
+        <a href="https://guide.michelin.com/my/en/kuala-lumpur-region/kuala-lumpur/restaurant/hing-kee-bakuteh-jalan-kepong" target="_blank">
+          <img src="images/image8.jpg" alt="Hing Kee Bakuteh">
+        </a>
+        <div class="restaurant-name">Hing Kee Bakuteh</div>
+      </div>
+
+
+   <div class="category">
+  <h2>Michelin - Nyonya Cuisine</h2>
+  <div class="restaurant-grid">
+
+    <div class="restaurant">
+      <a href="https://guide.michelin.com/my/en/pulau-pinang/my-george-town/restaurant/laksalicious" target="_blank">
+        <img src="images/image3.jpg" alt="Laksalicious">
+      </a>
+      <div class="restaurant-name">Laksalicious</div>
+    </div>
+
+    <div class="restaurant">
+      <a href="https://guide.michelin.com/my/en/pulau-pinang/my-george-town/restaurant/moh-teng-pheow-nyonya-koay" target="_blank">
+        <img src="images/image6.jpg" alt="Moh Teng Pheow Nyonya Koay">
+      </a>
+      <div class="restaurant-name">Moh Teng Pheow Nyonya Koay</div>
+    </div>
+
+    <div class="category">
+  <h2>Michelin - Indian Cuisine</h2>
+  <div class="restaurant-grid">
+
+    <div class="restaurant">
+      <a href="https://guide.michelin.com/my/en/kuala-lumpur-region/kuala-lumpur/restaurant/sri-nirwana-maju" target="_blank">
+        <img src="images/image9.jpg" alt="Sri Nirwana Maju">
+      </a>
+      <div class="restaurant-name">Sri Nirwana Maju</div>
+    </div>
+
+    <div class="restaurant">
+      <a href="https://guide.michelin.com/my/en/pulau-pinang/my-george-town/restaurant/sardaarji" target="_blank">
+        <img src="images/image10.jpg" alt="Sardaarji">
+      </a>
+      <div class="restaurant-name">Sardaarji</div>
+    </div>
+
+    <div class="restaurant">
+      <a href="https://guide.michelin.com/my/en/kuala-lumpur-region/kuala-lumpur/restaurant/passage-thru-india" target="_blank">
+        <img src="images/image11.jpg" alt="Passage Thru India">
+      </a>
+      <div class="restaurant-name">Passage Thru India</div>
+    </div>
+
+    <div class="restaurant">
+      <a href="https://guide.michelin.com/my/en/kuala-lumpur-region/kuala-lumpur/restaurant/qureshi" target="_blank">
+        <img src="images/image12.jpg" alt="Qureshi">
+      </a>
+      <div class="restaurant-name">Qureshi</div>
+    </div>
+
+    <div class="restaurant">
+      <a href="https://guide.michelin.com/my/en/kuala-lumpur-region/kuala-lumpur/restaurant/frangipaani" target="_blank">
+        <img src="images/image13.jpg" alt="Frangipaani">
+      </a>
+      <div class="restaurant-name">Frangipaani</div>
+    </div>
+  </div>
+</div>
+
+   <div class="category">
+  <h2>Refreshments – Michelin</h2>
+  <div class="restaurant-grid">
+    <div class="restaurant">
+      <a href="https://guide.michelin.com/my/en/pulau-pinang/my-george-town/restaurant/ravi-s-famous-apom-manis" target="_blank">
+        <img src="images/image14.jpg" alt="Ravi's Famous Apom Manis">
+      </a>
+      <div class="restaurant-name">Ravi's Famous Apom Manis</div>
+    </div>
+  </div> 
+</div> 
+
+<div class="category">
+  <h2>Malay Cuisine – Michelin</h2>
+  <div class="restaurant-grid">
+    <div class="restaurant">
+      <a href="https://guide.michelin.com/my/en/kuala-lumpur-region/kuala-lumpur/restaurant/dewakan" target="_blank">
+        <img src="images/image15.jpg" alt="Dewakan">
+      </a>
+      <div class="restaurant-name">Dewakan</div>
+    </div>
+  </div> 
+</div>
+
+<script>
+  
+  window.addEventListener("scroll", () => {
+    const header = document.querySelector("header");
+    header.classList.toggle("sticky", window.scrollY > 50);
+  });
+
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navLinks = document.querySelector("nav ul");
+  
+  menuToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    navLinks.classList.toggle("show");
+  });
+
+  document.addEventListener("click", (e) => {
+    if(navLinks.classList.contains("show") && !navLinks.contains(e.target) && e.target !== menuToggle) {
+      navLinks.classList.remove("show");
+    }
+  });
+
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("show");
+    });
+  });
+
+  const currentPage = decodeURIComponent(window.location.pathname.split("/").pop().toLowerCase());
+  document.querySelectorAll("nav a").forEach(link => {
+    if (link.getAttribute("href").toLowerCase() === currentPage) {
+      link.classList.add("active");
+    }
+  });
+
+  document.querySelectorAll('.restaurant').forEach(function(card) {
+    card.addEventListener('click', function() {
+      const name = card.querySelector('.restaurant-name')?.textContent;
+      if (name) {
+        let saved = JSON.parse(localStorage.getItem('bookmarkedRestaurant')) || [];
+        if (!saved.includes(name)) {
+          saved.push(name);
+          localStorage.setItem('bookmarkedRestaurants', JSON.stringify(saved));
+          console.log(`Bookmarked: ${name}`);
+        } else {
+          console.log(`${name} is already bookmarked.`);
+        }
+      }
+    });
+  });
+
+  console.log("Your bookmarked restaurants:", JSON.parse(localStorage.getItem('bookmarkedRestaurants')) || []);
+</script>
+
+</body>
+</html>
+
+ 

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malaysia Food Guide</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      color: white;
+      background: linear-gradient(135deg, black, dimgray);
+    }
+
+    header {
+      text-align: center;
+      padding: 15px 40px;
+      background: #f76d31;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    header.sticky {
+      background: #000000;
+      padding: 10px 40px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    nav {
+      margin-top: 15px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    nav a.active {
+      text-decoration: underline;
+      color: yellow;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        background: #ff7034;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        display: none;
+        padding: 20px 0;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+        cursor: pointer;
+        font-size: 1.5rem;
+        color: white;
+      }
+    }
+
+    @media (min-width: 769px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    .header {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url('Bak Kut Teh.jpeg') no-repeat center center/cover;
+      padding: 100px 20px;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .header h1 {
+      font-size: 3.5rem;
+      font-weight: bold;
+      margin: 0;
+      text-shadow: 2px 2px 4px black;
+    }
+
+    .header h4 {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 10px auto 0;
+      font-style: italic;
+    }
+
+    .food-section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .food-section h2 {
+      font-size: 2.5rem;
+      color: orange;
+      margin-bottom: 50px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .food-section h2::after {
+      content: '';
+      width: 80%;
+      height: 4px;
+      background: orange;
+      position: absolute;
+      bottom: -10px;
+      left: 10%;
+    }
+
+    .food-gallery {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .food-card {
+      background-color: dimgray;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      width: 300px;
+      padding: 25px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      text-decoration: none;
+      color: white;
+      position: relative;
+      display: block;
+    }
+
+    .food-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 15px 40px rgba(255, 165, 0, 0.4);
+    }
+
+    .food-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .food-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .food-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+      color: orange;
+      text-align: center;
+    }
+
+    .food-card p {
+      font-size: 1rem;
+      color: lightgray;
+      text-align: center;
+    }
+
+    .favorite-btn {
+      display: block;
+      margin: 10px auto 0;
+      padding: 8px 12px;
+      background: orange;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      color: black;
+    }
+
+    .favorite-btn:hover {
+      background: darkorange;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      margin: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header id="top">
+    <h1>🍴 EXPLORE OUR STREET FOOD</h1>
+    <nav>
+      <div class="menu-toggle">☰</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="top food.html">Top 3 Food of Malaysia</a></li>
+        <li><a href="Dining_Out_Tips.html">Dining Out Tips</a></li>
+        <li><a href="Malaysia Food.html">Malaysian Dining Culture Guide</a></li>
+        <li><a href="Michelin.html">Michelin Restaurant</a></li>
+        <li><a href="Non-Michelin.html">Non Michelin Restaurant</a></li>
+        <li><a href="Food.html">Food Community</a></li>
+        <li><a href="AboutUs.html">About Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="header">
+    <div class="header-content">
+      <h1>Top Three Food of Malaysia each race</h1>
+      <h4>Savour the rich flavors and vibrant traditions of Malaysia's most iconic dishes.</h4>
+    </div>
+  </div>
+
+  <!-- Info Section for Storage -->
+  <div class="info-box">
+    <p id="visitInfo"></p>
+    <p id="favoriteInfo"></p>
+  </div>
+
+  <!-- Chinese Food -->
+  <div class="food-section">
+    <h2>Chinese Food</h2>
+    <div class="food-gallery">
+      <a href="Bak Kut Teh.html" class="food-card">
+        <img src="images/Bak Kut Teh.jpeg" alt="Bak Kut Teh">
+        <h3>Bak Kut Teh</h3>
+        <p>A comforting, hearty bowl of pork ribs simmered in a fragrant herbal broth.</p>
+        <button class="favorite-btn" onclick="saveFavorite('Bak Kut Teh'); event.stopPropagation();">Save Favorite</button>
+      </a>
+
+      <a href="Char Kway Teow.html" class="food-card">
+        <img src="images/Char kuey teow.jpg" alt="Char Kway Teow">
+        <h3>Char Kway Teow</h3>
+        <p>A smoky, stir-fried rice noodle dish packed with flavor from shrimp, cockles, and sauce.</p>
+        <button class="favorite-btn" onclick="saveFavorite('Char Kway Teow'); event.stopPropagation();">Save Favorite</button>
+      </a>
+
+      <a href="Hainanese Chicken Rice.html" class="food-card">
+        <img src="images/Hainanese Chicken Rice.jpeg" alt="Hainanese Chicken Rice">
+        <h3>Hainanese Chicken Rice</h3>
+        <p>Tender, silky poached chicken served with aromatic rice cooked in broth.</p>
+        <button class="favorite-btn" onclick="saveFavorite('Hainanese Chicken Rice'); event.stopPropagation();">Save Favorite</button>
+      </a>
+    </div>
+  </div>
+
+  <!-- Indian Food -->
+  <div class="food-section">
+    <h2>Indian Food</h2>
+    <div class="food-gallery">
+      <a href="Banana_Leaf_Rice.html" class="food-card">
+        <img src="images/Banana_Leaf_Rice.jpeg" alt="Banana Leaf Rice">
+        <h3>Banana Leaf Rice</h3>
+        <p>An authentic South Indian feast served on a fresh banana leaf with curries and papadum.</p>
+        <button class="favorite-btn" onclick="saveFavorite('Banana Leaf Rice'); event.stopPropagation();">Save Favorite</button>
+      </a>
+
+      <a href="Murtabak.html" class="food-card">
+        <img src="images/Murtabak.jpeg" alt="Murtabak">
+        <h3>Murtabak</h3>
+        <p>A crispy, folded pancake filled with minced meat, onions, and egg.</p>
+        <button class="favorite-btn" onclick="saveFavorite('Murtabak'); event.stopPropagation();">Save Favorite</button>
+      </a>
+
+      <a href="Roti_Canai.html" class="food-card">
+        <img src="images/Roti_Canai.jpeg" alt="Roti Canai">
+        <h3>Roti Canai</h3>
+        <p>A flaky flatbread, expertly tossed and pan-fried, served with curry.</p>
+        <button class="favorite-btn" onclick="saveFavorite('Roti Canai'); event.stopPropagation();">Save Favorite</button>
+      </a>
+    </div>
+  </div>
+
+  <!-- Malay Food -->
+  <div class="food-section">
+    <h2>Malay Food</h2>
+    <div class="food-gallery">
+      <a href="Chicken_Rendang.html" class="food-card">
+        <img src="images/Chicken_Rendang.jpeg" alt="Chicken Rendang">
+        <h3>Chicken Rendang</h3>
+        <p>Tender chicken slow-cooked in a rich, spicy coconut sauce.</p>
+        <button class="favorite-btn" onclick="saveFavorite('Chicken Rendang'); event.stopPropagation();">Save Favorite</button>
+      </a>
+
+      <a href="Nasi_Lemak.html" class="food-card">
+        <img src="images/Nasi_Lemak.jpg" alt="Nasi Lemak">
+        <h3>Nasi Lemak</h3>
+        <p>Fragrant coconut rice served with sambal, anchovies, and peanuts.</p>
+        <button class="favorite-btn" onclick="saveFavorite('Nasi Lemak'); event.stopPropagation();">Save Favorite</button>
+      </a>
+
+      <a href="Satay.html" class="food-card">
+        <img src="images/Satay Celup.jpg" alt="Satay">
+        <h3>Satay</h3>
+        <p>Grilled skewers of chicken or beef, served with peanut sauce.</p>
+        <button class="favorite-btn" onclick="saveFavorite('Satay'); event.stopPropagation();">Save Favorite</button>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Local Storage: Save favorite food
+    function saveFavorite(food) {
+      localStorage.setItem("favoriteFood", food);
+      document.getElementById("favoriteInfo").textContent =
+        "🍴 Your favorite food: " + food;
+    }
+
+    // Session Storage: Track page visits
+    if (sessionStorage.getItem("visits")) {
+      let count = Number(sessionStorage.getItem("visits")) + 1;
+      sessionStorage.setItem("visits", count);
+    } else {
+      sessionStorage.setItem("visits", 1);
+    }
+    document.getElementById("visitInfo").textContent =
+      "👋 You visited this page " +
+      sessionStorage.getItem("visits") +
+      " times in this session.";
+
+    // Load favorite food if exists
+    window.onload = () => {
+      let fav = localStorage.getItem("favoriteFood");
+      if (fav) {
+        document.getElementById("favoriteInfo").textContent =
+          "🍴 Your favorite food: " + fav;
+      }
+    };
+
+    // Sticky header
+    window.addEventListener("scroll", () => {
+      const header = document.querySelector("header");
+      header.classList.toggle("sticky", window.scrollY > 50);
+    });
+
+    // Mobile nav
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector("nav ul");
+    menuToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      navLinks.classList.toggle("show");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (navLinks.classList.contains("show") && !navLinks.contains(e.target) && e.target !== menuToggle) {
+        navLinks.classList.remove("show");
+      }
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+      });
+    });
+
+    const currentPage = decodeURIComponent(window.location.pathname.split("/").pop().toLowerCase());
+    document.querySelectorAll("nav a").forEach(link => {
+      if (link.getAttribute("href").toLowerCase() === currentPage) {
+        link.classList.add("active");
+      }
+    });
+  </script>
+
+</body>
+</html>

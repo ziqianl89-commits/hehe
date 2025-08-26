@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Welcome New User!</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background: #8b8888ee;
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            .hidden { display: none;}
+            .container {
+                width: 380px;
+                background: #fff;
+                padding: 30px;
+                border-radius: 15px;
+                box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+                text-align: center;
+                animation: fadeIn 0.8s ease;
+            }
+
+            h2 {
+                margin-bottom: 20px;
+                color: #333;
+            }
+
+            input[type="email"], input[type="password"] {
+                width: 90%;
+                padding: 12px;
+                margin: 10px 0;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                font-size: 14px;
+            }
+
+            input[type="submit"], button {
+                width: 100%;
+                padding: 12px;
+                margin-top: 15px;
+                border: none;
+                border-radius: 8px;
+                background: linear-gradient(135deg, #2575fc, #6a11cb);
+                color: #fff;
+                font-size: 16px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            input[type="submit"]:hover, button:hover {
+                transform: scale(1.05);
+                background: linear-gradient(135deg, #6a11cb, #2575fc);
+            }
+
+            label {
+                display: block;
+                text-align: left;
+                margin-top: 10px;
+                color: #444;
+                font-weight: bold;
+            }
+
+            a {
+                color: #2575fc;
+                text-decoration: none;
+                font-size: 14px;
+            }
+
+            a:hover {
+                text-decoration: underline;
+            }
+
+            @keyframes fadeIn {
+                from {opacity: 0; transform: translateY(-20px);}
+                to {opacity: 1; transform: translateY(0);}
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <!-- Register Section -->
+            <div id="registerSection">
+                <h2>Register</h2>
+                <form onsubmit="registerUser(event)">
+                    <label>Email: </label>
+                    <input type="email" id="regEmail" required><br><br>
+                    <label>Password: </label>
+                    <input type="password" id="regPassword" required><br><br>
+                    <input type="checkbox" onclick="togglePassword('regPassword')"> Show Password<br><br>
+                    <input type="submit" value="Register">
+                </form>
+                <p>Already have an account? <a href="#" onclick="showSection('loginSection')">Login here</a></p>
+            </div>
+
+            <!-- Login Section -->
+            <div id="loginSection" class="hidden">
+                <h2>Login</h2>
+                <form onsubmit="loginUser(event)">
+                    <label>Email: </label><br>
+                    <input type="email" id="loginEmail" required><br>
+                    <label>Password: </label><br>
+                    <input type="password" id="loginPassword" required><br>
+                    <input type="checkbox" onclick="togglePassword('loginPassword')"> Show Password<br><br>
+
+                    <label>
+                        <input type="checkbox" id="rememberMe"> Remember me
+                    </label><br><br>
+
+                    <input type="submit" value="Login">
+                </form>
+                <p>Don't have an account? <a href="#" onclick="showSection('registerSection')">Register here</a></p>
+            </div>
+        </div>
+
+        <script>
+            function showSection(sectionId) {
+                document.getElementById("registerSection").classList.add("hidden");
+                document.getElementById("loginSection").classList.add("hidden");
+                document.getElementById(sectionId).classList.remove("hidden");
+            }
+
+            // Register user
+            function registerUser(e) {
+                e.preventDefault();
+                let email = document.getElementById("regEmail").value;
+                let password = document.getElementById("regPassword").value;
+
+                localStorage.setItem("email", email);
+                localStorage.setItem("password", password);
+
+                alert("Registration successful!");
+                showSection("loginSection");
+            }
+
+            function loginUser(e) {
+                e.preventDefault();
+                let email = document.getElementById("loginEmail").value;
+                let password = document.getElementById("loginPassword").value;
+                let remember = document.getElementById("rememberMe").checked;
+
+                let storedEmail = localStorage.getItem("email");
+                let storedPassword = localStorage.getItem("password");
+
+                if (email === storedEmail && password === storedPassword) {
+                    if (remember) {
+                        localStorage.setItem("loggedIn", "true");
+                    } else {
+                        sessionStorage.setItem("loggedIn", "true");
+                    }
+                    
+                    window.location.href = "index.html";
+                } else {
+                    alert("Invalid email or password");
+                }
+            }
+
+            function togglePassword(id) {
+                let input = document.getElementById(id);
+                input.type = input.type === "password" ? "text" : "password";
+            }
+
+            window.onload = function() {
+                showSection("registerSection");
+            }
+        </script>
+    </body>
+</html>

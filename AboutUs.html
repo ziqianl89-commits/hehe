@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <title>Explore Our Street Food</title>
+        <style>
+
+            body{
+                margin: 0;
+                font-family: 'Segoe UI', sans-serif;
+                padding: 0;
+                background: url('images/background.jpg') no-repeat center center fixed;
+                background-size: cover;
+                color: #fff;
+                text-align: center;
+                position: relative;
+                z-index: 0;
+            }
+
+            body::before {
+                content: "";
+                position: fixed;
+                top: 0; left: 0; right: 0; bottom: 0;
+                background: rgba(255, 255, 255, 0.6);
+                z-index: -1;
+            }
+
+            header {
+                background: #ff7043;
+                color: white;
+                padding: 20px 0;
+                text-align: center;
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+                transition: all 0.3s ease;
+            }
+
+            header.sticky {
+                background: #000000;
+                padding: 10px 40px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            }
+
+            header h1 {
+                margin: 0;
+                font-size: 2.5rem;
+            }
+
+            nav {
+                margin-top: 15px;
+            }
+
+            nav ul {
+                list-style: none;
+                display: flex;
+                justify-content: center;
+                gap: 30px;
+                margin: 0;
+                padding: 0;
+            }
+
+            nav a {
+                color: white;
+                text-decoration: none;
+                font-weight: bold;
+            }
+
+            nav a:hover {
+                text-decoration: underline;
+            }
+
+            nav a.active {
+                text-decoration: underline;
+                color: yellow;
+            }
+
+            @media (max-width: 768px) {
+                nav ul {
+                    flex-direction: column;
+                    background: #ff7034;
+                    position: absolute;
+                    top: 60px;
+                    left: 0;
+                    width: 100%;
+                    display: none;
+                    padding: 20px 0;
+                }
+                nav ul.show {display: flex;}
+                .menu-toggle {
+                    display: block;
+                    cursor: pointer;
+                    font-size: 1.5rem;
+                    color: white;
+                }
+            }
+            @media (min-width: 769px) {
+                .menu-toggle {display: none;}
+            }
+
+            .hero {
+                height: 200px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: none;
+                color: #333;
+                font-size: 48px;
+                font-weight: bold;
+            }
+
+            .hero h1 {
+                font-size: 4rem;
+                font-weight: bold;
+                background: rgb(0, 0, 0, 0.5);
+                padding: 20px 40px;
+                border-radius: 10px;
+                letter-spacing: 2px;
+               text-transform: uppercase; 
+               color: white;
+            }
+
+            .about {
+                padding: 60px 15%;
+                text-align: center;
+            }
+
+            .about p {
+                font-size: 1.4rem;
+                line-height: 1.8;
+                margin-bottom: 30px;
+                color: #555;
+            }
+
+            .reason-section {
+                margin: 40px auto;
+                text-align: left;
+                background: rgba(255, 248, 240, 0.85);
+                padding: 25px;
+                border-radius: 10px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                max-width: 900px;
+            }
+
+            .reason-section h2 {
+                text-align: center;
+                color: #ff7043;
+                margin-bottom: 20px;
+            }
+
+            .reason-section ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                text-align: left;
+            }
+
+            .reason-section li {
+                margin-bottom: 15px;
+                font-size: 1.05rem;
+                color: #444;
+                line-height: 1.5;
+            }
+
+            .reason-section li strong {
+                color: #333;
+            }
+
+            .team {
+                text-align: center;
+                padding: 60px 20px;
+                background: rgba(255, 255, 255, 0.85);
+            }
+
+            .team h2 {
+                font-size: 2.5rem;
+                margin-bottom: 40px;
+                color: #333;
+            }
+
+            .team-container {
+                display: flex;
+                justify-content: center;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .member {
+                background: #fff3e0;
+                border-radius: 10px;
+                padding: 20px;
+                width: 220px;
+                text-align: center;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s;
+            }
+
+            .member:hover {
+                transform: translateY(-5px);
+            }
+
+            .member img {
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                margin-bottom: 15px;
+                object-fit: cover;
+            }
+
+            .member h3 {
+                margin: 10px 0 5px;
+                font-size: 1.2rem;
+                color: #444;
+            }
+
+            .member p {
+                font-size: 0.95rem;
+                color: #666;
+            }
+
+            footer {
+                text-align: center;
+                background: #333;
+                color: white;
+                padding: 15px 0;
+                margin-top: 50px;
+            }
+
+
+            contact-us-compact {
+                text-align: center;
+                padding: 20px 15px;
+                background: #fff3e0;
+                border-radius: 10px;
+                margin: 30px auto 40px;
+                max-width: 600px;
+                color: #333;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+
+            .contact-us-compact h3 {
+                color: #ff7043;
+                font-size: 1.5rem;
+                margin-bottom: 10px;
+            }
+
+            .contact-us-compact p {
+                font-size: 1rem;
+                margin-bottom: 10px;
+            }
+
+            .contact-us-compact a {
+                color: #ff7043;
+                text-decoration: none;
+                font-weight: bold;
+            }
+
+            .contact-us-compact a:hover {
+                text-decoration: underline;
+            }
+
+            .social-buttons-compact a {
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+                width: 30px;
+                height: 30px;
+                margin: 0 5px;
+                background: #ff7043;
+                color: rgb(0, 0, 0);
+                border-radius: 50%;
+                font-size: 1rem;
+                transition: all 0.3s;
+            }
+
+            .social-buttons-compact a:hover {
+                background: #e64a19;
+                color: white;
+            }
+
+            .phone-number {
+                color: #e64a19;
+                font-weight: bold;
+            }
+            
+            .back-to-top{
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: #ff7043;
+                color: white;
+                padding: 10px 15px;
+                border-radius: 50%;
+                text-decoration: none;
+                font-size: 1.2rem;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+                transition: background 0.3s;
+                display: none;
+            }
+
+            .back-to-top:hover{
+                background: #e64a19;
+            }
+            .back-to-top.show {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>🍴 EXPLORE OUR STREET FOOD</h1>
+            <nav>
+                <div class="menu-toggle">☰</div>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="top food.html">Top 3 Food of Malaysia </a></li>
+                    <li><a href="Dining_Out_Tips.html">Dining Out Tips</a></li>
+                    <li><a href="Malaysia Food.html">Malaysia Food Guide</a></li>
+                    <li><a href="Michelin.html">Michelin Restaurant</a></li>
+                    <li><a href="Non-Michelin.html">Non Michelin Restaurant</a></li>
+                    <li><a href="Food.html">Food Community</a></li>
+                    <li><a href="AboutUs.html">About Us</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h1>About Us</h1>
+        </section>
+
+        <section class="about">
+            <p>Welcome to <strong>Explore Our Street Food</strong>! We are  passionate about celebrating the rich diverse world of food.
+            We aim to bring flavors to life through ourwebsite. <br><strong>“We only recommend food that we have eaten and think is worth it.”</strong></p>
+            <p><strong>Our mission: </strong>make food culture accessible, fun, and inspiring for everyone.
+                We believe food is not just something you eat, but a way to connect with people, culture, and stories.</p>
+        </section>
+
+        <section class="reason-section">
+            <h2>Why Choose Us?</h2>
+            <ul>
+                <li><strong>Curated Quality</strong> – Not just random listings, but carefully selected and recommended foods that people can trust.</li>
+                <li><strong>Stories & Culture</strong> – Beyond taste, we share the history, culture, and story behind each dish, turning every bite into an experience.</li>
+                <li><strong>Easy Navigation</strong> – Clear categories (breakfast, lunch, dinner) with filters, making it simple to find what they want.</li>
+                <li><strong>Trust & Authenticity</strong> – Real reviews, honest recommendations, and ratings help customers feel confident about their choices.</li>
+                <li><strong>Visual Appeal</strong> – Stunning design and mouthwatering photos that catch attention instantly.</li>
+            </ul>
+        </section>
+
+        <section class="team">
+            <h2>Meet Our Team</h2>
+            <div class="team-container">
+                <div class="member">
+                    <img src="images/member 1.jpg" alt="Team Member 1">
+                    <h3>Liew Yu Shen</h3>
+                    <p>Founder & Food Explorer</p>
+                </div>
+                <div class="member">
+                    <img src="images/member 2.jpg" alt="Team Member 2">
+                    <h3>Choong Ren Shiang</h3>
+                    <p>Chef & recipe Creator</p>
+                </div>
+                <div class="member">
+                    <img src="images/member 3.jpg" alt="Team Member 3">
+                    <h3>Loo Zi Qian</h3>
+                    <p>Photographer & Writer</p>
+                </div>
+                <div class="member">
+                    <img src="images/member 4.jpg" alt="Team Member 4">
+                    <h3>Tham Wei Lam</h3>
+                    <p>Marketing & Outreach</p>
+                </div>
+            </div>
+            
+            <section class="contact-us-compact">
+                <h3>Contact Us</h3>
+                <p>📞 <span class="phone-number">05-1072520</span> | ✉️ <a href="mailto:explorestreetfood@gmail.com">explorestreetfood@gmail.com</a></p>
+                <div class="social-buttons-compact">
+                    <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </section>
+        </section>
+
+        <footer>
+            <p>© 2025 Explore Our Street Food. All rights reserved.</p>
+        </footer>
+
+        <a href="#" id="backToTop" class="back-to-top">Back to Top</a>
+
+        <script>
+            window.addEventListener("scroll", () => {
+                const header = document.querySelector("header");
+                header.classList.toggle("sticky", window.scrollY > 50);
+            });
+
+            const menuToggle = document.querySelector(".menu-toggle");
+            const navLinks = document.querySelector("nav ul");
+            menuToggle.addEventListener("click", (e) => {
+                e.stopPropagation();
+                navLinks.classList.toggle("show");
+            });
+            document.addEventListener("click", (e) => {
+                if (navLinks.classList.contains("show") && !navLinks.contains(e.target) && e.target !==menuToggle) {
+                    navLinks.classList.remove("show");
+                }
+            });
+            navLinks.querySelectorAll("a").forEach(link => {
+                link.addEventListener("click", () => {
+                    navLinks.classList.remove("show");
+                });
+            });
+
+            const currentPage = decodeURIComponent(window.location.pathname.split("/").pop().toLowerCase());
+            document.querySelectorAll("nav a").forEach(link => {
+                if(link.getAttribute("href").toLowerCase() === currentPage) {
+                    link.classList.add("active");
+                }
+            });
+
+            const backToTop = document.getElementById("backToTop");
+            
+            backToTop.classList.remove("show");
+
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 100) {
+                    backToTop.classList.add("show");
+                } else {
+                    backToTop.classList.remove("show");
+                }
+            });
+            
+            backToTop.addEventListener("click", (e) => {
+                e.preventDefault();
+                window.scrollTo({ 
+                    top: 0, 
+                    behavior: "smooth"   
+                });
+            });
+
+            window.addEventListener("load", () => {
+                setTimeout (() => {
+                    window.scrollTo({ top: 0, behavior: "smooth"});
+                }, 100);
+            });
+        </script>
+    </body>
+</html>

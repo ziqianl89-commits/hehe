@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Top Malaysian Food Recommendations</title>
+  <style>
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: #0d0d0d; 
+      margin: 0; 
+      color: #f8f8f8; 
+      line-height: 1.6; 
+    }
+
+    header { 
+      padding: 2rem; 
+      text-align: center; 
+      background: linear-gradient(90deg, #d3ff23, #70c8ff); 
+      color: #0d0d0d;
+    }
+
+    header h1 { 
+      margin: 0; 
+      font-size: 2.5rem; 
+      font-weight: bold; 
+    }
+
+    section { 
+      max-width: 1100px; 
+      margin: 2rem auto; 
+      padding: 1.5rem; 
+    }
+
+    h2 { 
+      font-size: 1.8rem; 
+      color: #ffcc70; 
+      border-bottom: 2px solid #d4af37; 
+      padding-bottom: .5rem; 
+    }
+
+    .podium {
+      display: flex; 
+      justify-content: justify; 
+      align-items: flex-end; 
+      gap: 2rem; 
+      margin: 2rem 0;
+    }
+
+    .food {
+      margin: 1.5rem 0;
+      background: #1a1a1a; 
+      border-radius: 1rem; 
+      padding: 1rem; 
+      text-align: center; 
+      flex: 1; 
+      transition: transform .3s;
+      box-shadow: 0 5px 15px rgba(255, 204, 112, 0.3);
+    }
+    .food:hover { transform: translateY(-8px); }
+    .food img {
+      width: 100%;
+      max-width: 300px;   
+      height: 200px;      
+      object-fit: cover;  
+      border-radius: .5rem;
+      display: block;
+      margin: .5rem auto;
+    }
+    .gold { order: 2; transform: scale(1.1); border: 2px solid gold; }
+    .silver { order: 1; border: 2px solid silver; }
+    .bronze { order: 3; border: 2px solid #cd7f32; }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .tab-btn {
+      background: #1a1a1a;
+      border: 2px solid #ffcc70;
+      color: #ffcc70;
+      padding: .5rem 1rem;
+      border-radius: .5rem;
+      cursor: pointer;
+      transition: all .3s;
+      font-size: 1rem;
+    }
+    .tab-btn:hover {
+      background: #ffcc70;
+      color: #0d0d0d;
+    }
+    .tab-btn.active {
+      background: linear-gradient(90deg, #37d444, #ffcc70);
+      color: #0d0d0d;
+      font-weight: bold;
+    }
+
+    .tab-content {
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .tab-content.active {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card {
+      background: #1a1a1a; 
+      border-radius: .75rem; 
+      padding: 1rem; 
+      box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+      transition: transform .3s, box-shadow .3s;
+      text-align:justify;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(255,204,112,0.3);
+    }
+    .card img {
+      width: 100%; 
+      height: 180px; 
+      object-fit: cover; 
+      border-radius: .5rem; 
+      margin-bottom: .5rem;
+    }
+    .card h3 {
+      margin: .5rem 0;
+      color: #ffcc70;
+      text-align:center;
+    
+    }
+    .card p {
+      font-size: .9rem;
+      color: #ccc;
+      text-align:justify;
+    
+    }
+    
+    .back-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 0.8rem 1.2rem;
+    background: linear-gradient(90deg, #ffbffa, #ffcc70);
+    color: #0d0d0d;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    z-index: 1000; 
+    }
+
+    .back-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(255,204,112,0.4);
+    }
+
+    .footer {
+    background: #1a1a1a;
+    color: #aaa;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.9rem;
+    border-top: 1px solid #333;
+    margin-top: 40px;
+    }
+  
+    .footer p {
+    margin: 0;
+    }
+    
+  </style>
+
+</head>
+<body>
+   
+  <header>
+    <h1>Malaysia Food Recommendation</h1>
+    <p>Discover must-try Malaysian dishes loved by everyone!</p>
+  </header>
+
+  <section>
+    <h2>🥇 Top 3 Malaysian Lunch Dishes</h2>
+    <div class="podium">
+      <div class="food silver">
+        <h3>Hainanese Chicken Rice</h3>
+        <img src="images/hainan.jpg" alt="Hainanese Chicken Rice" />
+        <p>Tender poached chicken on fragrant rice, served with chili sauce, ginger paste, and soy sauce. A simple, comforting, and beloved meal.</p>
+      </div>
+      
+      <div class="food gold">
+        <h3>Briyani</h3>
+        <img src="images/briyani.jpg" alt="Briyani" />
+        <p>Briyani is a rich and fragrant rice dish where basmati rice is layered and cooked with spiced meat (chicken, mutton, or beef), yogurt, and aromatics like saffron, fried onions, and herbs. It’s hearty, deeply flavorful, and often served with a side of curry, raita (yogurt sauce), or acar (pickle). </p>
+      </div>
+
+      <div class="food bronze">
+        <h3>Nasi Campur</h3>
+        <img src="images/nasi campur.jpg" alt="Nasi Campur" />
+        <p>Nasi campur is a steamed rice served with a mix of your choice of meats, vegetables, and sauces. It’s a customizable, flavorful, and satisfying dish.</p>
+      </div>
+      
+      
+    </div>
+
+    <h2>🍽 Other Delicious Malaysian Lunch Dishes</h2>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('malay')">Malay</button>
+      <button class="tab-btn" onclick="showTab('chinese')">Chinese</button>
+      <button class="tab-btn" onclick="showTab('indian')">Indian</button>
+    </div>
+
+    <!-- Malay -->
+    <div id="malay" class="tab-content active">
+
+      <div class="card">
+        <img src="images/ikan bakar.jpeg" alt="Ikan Bakar">
+        <h3>Ikan Bakar</h3>
+        <p>A whole fish like stingray or mackerel is marinated in a spicy chili paste and grilled over charcoal to smoky perfection. Served with rice, a tangy dipping sauce (air asam), and a side of raw vegetable salad (ulam).</p>
+      </div>
+
+      <div class="card">
+        <img src="images/mee soto.jfif" alt="Mee Soto Ayam (Spicy Chicken Noodle Soup)">
+        <h3>Mee Soto Ayam</h3>
+        <p> Mee Soto is yellow noodles or vermicelli in a rich, turmeric-infused broth, topped with shredded chicken, boiled eggs, fried shallots, and fresh herbs. It's commonly served with a side of spicy sambal for extra heat.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/ayam masak merah.jpg" alt="Ayam Masak Merah">
+        <h3>Ayam Masak Merah</h3>
+        <p>Ayam masak merah is the Chicken cooked in a rich, slightly sweet, and tangy tomato-based sauce. The sauce is made from a blend of blended tomatoes, onions, chili paste, and spices, giving it a vibrant red color and a flavorful taste. It is often garnished with fresh herbs and served with rice. </p>
+      </div>
+
+      <div class="card">
+        <img src="images/sambal sotong.jpg" alt="Sambal sotong">
+        <h3>Sambal Sotong</h3>
+        <p>Sambal sotong is a dish made with squid stir-fried in a spicy, savory, and slightly sweet sambal sauce. The sambal is typically made from ground chilies, shallots, garlic, belacan (shrimp paste), and tamarind. The dish is known for its bold, fiery flavor and tender squid texture.</p>
+      </div>
+
+       <div class="card">
+        <img src="images/nasi ulam.webp" alt="Nasi Ulam">
+        <h3>Nasi Ulam</h3>
+        <p>Nasi Ulam consists of steamed rice mixed with a variety of finely shredded fresh herbs, greens, and aromatic plants.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/mee rebus.jpg" alt="Mee Rebus">
+        <h3>Mee Rebus</h3>
+        <p> Mee rebus is a noodle dish featuring yellow egg noodles served in a thick, slightly sweet, and spicy gravy. The gravy is made from a base of mashed sweet potatoes or yam, blended with spices, dried shrimp, and peanuts, giving it a unique flavor and texture. It is typically topped with boiled eggs, fried tofu, green chilies, lime, and fresh cilantro.</p>
+      </div>
+
+    </div>
+
+    <!-- Chinese -->
+    <div id="chinese" class="tab-content">
+
+      <div class="card">
+        <img src="images/roasted duck.avif" alt="Roasted Duck Rice ">
+        <h3>Roasted Duck Rice</h3>
+        <p>Roasted duck with crispy skin, served over steamed rice. The duck is marinated with five-spice powder, soy sauce, and other spices, then roasted until tender and flavorful. It is often accompanied by braised hard-boiled eggs, cucumber slices, and a side of savory sauce or chili dip.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/wonton.jpg" alt="Wonton Mee">
+        <h3>Wonton Mee</h3>
+        <p>Springy egg noodles with pork dumplings, BBQ pork, and greens in sauce or soup.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/lor.jpg" alt="Lor Mee">
+        <h3>Lor Mee</h3>
+        <p>Hokkien noodle dish featuring thick yellow noodles in a velvety, starchy gravy made from broth, spices, and cornstarch. It is typically garnished with hard-boiled egg, fried fish, braised meat, and a dash of vinegar and garlic for extra flavor.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/xiamian.jpg" alt="Prawn Noodle">
+        <h3>Prawn Noodle</h3>
+        <p>Noodle soup featuring a rich, savory broth made from prawn heads and shells, pork bones, and spices. It is served with rice or yellow noodles, boiled prawns, pork slices, kangkung (water spinach), and often a side of sambal chili for added heat.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/panmee.jfif" alt="Pan Mee">
+        <h3>Pan Mee</h3>
+        <p>A chinese noodle dish featuring hand-torn or knife-cut flour noodles in a flavorful soup (or sometimes stir-fried), typically served with minced pork, fried anchovies, wood ear fungus, poached egg, and leafy greens. The broth is usually light but savory, often made with anchovies and garlic. It is commonly enjoyed with a side of chili paste for added spice.</p>
+      </div>
+      
+       <div class="card">
+        <img src="images/Claypot Lou Shu Fun.jpg" alt="Claypot Lou Shu Fun">
+        <h3>Claypot Lou Shu Fun</h3>
+        <p>Claypot dish featuring short, slippery rice vermicelli ("rat tail noodles") stir-fried with minced pork, black fungus, eggs, and dark soy sauce, all cooked and served in a hot claypot for a smoky, savory flavor. It is often topped with fried shallots and served with pickled green chilies on the side.</p>
+      </div>
+    </div>
+
+    <!-- Indian -->
+    <div id="indian" class="tab-content">
+
+       <div class="card">
+        <img src="images/mee goreng mamak.webp" alt="Mee Goreng Mamak">
+        <h3>Mee Goreng Mamak</h3>
+        <p> Mee goreng mamak is yellow noodles fried with a spicy, sweet, and savory sauce, often including eggs, tofu, potatoes, tomatoes, and sometimes shrimp or chicken. It's known for its bold flavor and is commonly garnished with lime and fresh greens.</p>
+       </div>
+
+      <div class="card">
+        <img src="images/Mutton Curry.webp" alt="Mutton Curry">
+        <h3>Mutton Curry</h3>
+        <p>A rich and aromatic Indian dish made with tender pieces of mutton slow-cooked in a blend of spices, tomatoes, and onions. The curry is flavorful, slightly spicy, and best enjoyed with rice, briyani, chapati, or naan.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/Chicken Varuval.jfif" alt="Chicken Varuval">
+        <h3>Chicken Varuval</h3>
+        <p>A spicy and dry-style South Indian chicken dish, cooked with roasted spices, curry leaves, and caramelized onions. It is full of bold flavors and pairs perfectly with rice, briyani, or chapati.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/Tandoori Chicken.jpg" alt="Tandoori Chicken">
+        <h3>Tandoori Chicken</h3>
+        <p>Tandoori chicken is marinated in yogurt, lemon juice, and aromatic spices, then roasted in a traditional clay oven (tandoor). It has a smoky flavor, vibrant red color, and is often served with mint chutney and naan.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/banana  leaf rice.webp" alt="Banana Leaf Rice">
+        <h3>Banana Leaf Rice</h3>
+        <p>Banana leaf rice is white rice is served on a banana leaf, accompanied by an assortment of curries, vegetables, pickles, papadam, and sometimes fried meats. The banana leaf enhances the aroma, making the dining experience unique and flavorful.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/chicken 65.JPG" alt="Chicken 65">
+        <h3>Chicken 65</h3>
+        <p>Chicken 65 is a fried chicken dish that is crispy on the outside and tender on the inside. Marinated with spices, yogurt, ginger, garlic, and curry leaves, it has a bold flavor with a hint of tanginess and spiciness. Often served with lemon wedges and onions.</p>
+      </div>
+
+    </div>
+   
+    <a href="Malaysia Food.html" class="back-btn">⬅ Back to Main Page</a>
+
+    <footer class="footer">
+    <p>© 2025 Malaysia Food Guide. All rights reserved.</p>
+    </footer>
+
+  </section>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+        tab.style.display = "none";
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      const selectedTab = document.getElementById(tabId);
+      selectedTab.style.display = "grid";
+      setTimeout(() => selectedTab.classList.add('active'), 50);
+      event.target.classList.add('active');
+    }
+
+   
+  </script>
+   <!-- Language Switcher Section -->
+    <div id="google_translate_element" style="text-align:center; margin: 30px 0;"></div>
+
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+        {
+            pageLanguage: 'en', 
+            includedLanguages: 'ms,zh-CN,ta,hi', 
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 
+        'google_translate_element'
+        );
+    }
+    </script>
+
+    <script type="text/javascript" 
+            src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+    </script>
+
+</body>
+</html>

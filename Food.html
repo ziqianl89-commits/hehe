@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Food Community Interaction</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fafafa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(90deg, #ffcf23, #70c8ff);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    header.sticky {
+      background: #000000;
+      padding: 10px 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .main-container {
+      display: flex;
+      max-width: 1200px;
+      margin: 20px auto;
+      gap: 20px;
+    }
+    .container {
+      flex: 3;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .sidebar {
+      flex: 1;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      height: fit-content;
+    }
+    h2 {
+      color: #ff7043;
+      margin-bottom: 15px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    textarea { height: 80px; resize: none; }
+    button {
+      background: #ff7043;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover { background: #e65c2e; }
+    .post {
+      background: #f9f9f9;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 12px;
+      border: 1px solid #eee;
+    }
+    .post strong { color: #444; }
+    .post img {
+      display: block;
+      margin-top: 8px;
+      width: 300px;       
+      height: 200px;      
+      object-fit: cover;  
+      border-radius: 8px;
+      max-width: 100%;
+    }
+    .news-item {
+      margin-bottom: 15px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #ddd;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover,
+    nav a.active {
+      text-decoration: underline;
+      color: yellow;
+    }
+
+    .menu-toggle {
+      display: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        background: #ff7034;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        display: none;
+        padding: 20px 0;
+      }
+      nav ul.show {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Food Community</h1>
+    <p>Share recipes, reviews & food photos 🍜</p>
+    <div class="menu-toggle">☰</div>
+  <nav>
+        <ul>
+           <li><a href="index.html">Home</a></li>
+                    <li><a href="top food.html">Top 3 Food of Malaysia </a></li>
+                    <li><a href="Dining_Out_Tips.html">Dining Out Tips</a></li>
+                    <li><a href="Malaysia Food.html">Malaysian Dining Culture Guide</a></li>
+                    <li><a href="Michelin.html">Michelin Restaurant</a></li>
+                    <li><a href="Non-Michelin.html">Non Michelin Restaurant</a></li>
+                    <li><a href="Food.html">Food Community</a></li>
+                    <li><a href="AboutUs.html">About Us</a></li>
+        </ul>
+    </nav>
+  </header>
+  <div class="main-container">
+    <!-- Main Post -->
+    <div class="container">
+      <h2>Make a Post</h2>
+      <input type="text" id="username" placeholder="Your Name" />
+      <textarea id="postContent" placeholder="Share your recipe, review, or food story..."></textarea>
+      <input type="file" id="imageUpload" accept="image/*" />
+      <button onclick="addPost()">Post</button>
+
+      <h2 style="margin-top:30px;">Community Posts</h2>
+      <div id="posts"></div>
+    </div>
+
+    <!-- Sidebar News  -->
+    <div class="sidebar">
+      <h2>News & Announcements</h2>
+      <div class="news-item">
+        <strong>New Recipe Contest!</strong>
+        <p>Join our monthly cooking challenge and win prizes.</p>
+      </div>
+      <div class="news-item">
+        <strong>Feature: Nasi Lemak Recipes</strong>
+        <p>Check out the top-rated Nasi Lemak recipes shared by the community.</p>
+      </div>
+      <div class="news-item">
+        <strong>Food Festival Event</strong>
+        <p>Local food festival happening this weekend, don't miss it!</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    //Sticky Header
+    window.addEventListener("scroll", () => {
+      const header = document.querySelector("header");
+      header.classList.toggle("sticky", window.scrollY > 50);
+    });
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector("nav ul");
+
+    menuToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      navLinks.classList.toggle("show");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (navLinks.classList.contains("show") && !navLinks.contains(e.target) && e.target !== menuToggle) {
+        navLinks.classList.remove("show");
+      }
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+      });
+    });
+
+    const currentPage = decodeURIComponent(window.location.pathname.split("/").pop().toLowerCase());
+    document.querySelectorAll("nav a").forEach(link => {
+      if (link.getAttribute("href").toLowerCase() === currentPage) {
+        link.classList.add("active");
+      }
+    });
+
+    // from localStorage read the old posts
+    let posts = JSON.parse(localStorage.getItem("posts")) || [];
+
+    // Show all the post
+    function renderPosts() {
+      const postsDiv = document.getElementById("posts");
+      postsDiv.innerHTML = "";
+      posts.slice().reverse().forEach(p => {
+        const postDiv = document.createElement("div");
+        postDiv.className = "post";
+        postDiv.innerHTML = `<strong>${p.username}</strong>: ${p.content}`;
+        
+        if (p.image) {
+          const img = document.createElement("img");
+          img.src = p.image;
+          postDiv.appendChild(img);
+        }
+
+    // Like button
+        const likeBtn = document.createElement("span");
+        likeBtn.className = "like-btn";
+        likeBtn.textContent = `❤️ ${p.likes || 0}`;
+
+   likeBtn.onclick = () => {
+          if (p.liked) {
+            p.likes = Math.max(0, (p.likes || 0) - 1); 
+            p.liked = false;
+          } else {
+            p.likes = (p.likes || 0) + 1; 
+            p.liked = true;
+          }
+          localStorage.setItem("posts", JSON.stringify(posts));
+          renderPosts();
+        };
+
+        if (p.liked) {
+          likeBtn.classList.add("liked");
+        }
+
+        postDiv.appendChild(likeBtn);
+        postsDiv.appendChild(postDiv);
+      });
+    }
+
+    function addPost() {
+      const username = document.getElementById("username").value.trim() || "Anonymous";
+      const content = document.getElementById("postContent").value.trim();
+      const fileInput = document.getElementById("imageUpload");
+      const file = fileInput.files[0];
+
+      if (content === "" && !file) {
+        alert("Please write something or upload a photo before posting!");
+        return;
+      }
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          savePost(username, content, e.target.result);
+        };
+        reader.readAsDataURL(file);
+      } else {
+        savePost(username, content, null);
+      }
+    }
+
+    function savePost(username, content, image) {
+    const newPost = { username, content, image, liked: false, likes: 0 };
+    posts.push(newPost);
+    localStorage.setItem("posts", JSON.stringify(posts));
+    renderPosts();
+    
+    document.getElementById("username").value = "";   
+    document.getElementById("postContent").value = "";
+    document.getElementById("imageUpload").value = "";
+  }
+    // Initial load display
+    renderPosts();
+  </script>
+  
+
+  <!-- Google Translate Section -->
+  <div id="google_translate_element" style="text-align:center; margin: 30px 0;"></div>
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        { pageLanguage: 'en', includedLanguages: 'ms,zh-CN,ta,hi', layout: google.translate.TranslateElement.InlineLayout.SIMPLE },
+        'google_translate_element'
+      );
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>

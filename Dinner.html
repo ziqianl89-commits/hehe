@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Top Malaysian Food Recommendations</title>
+  <style>
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: #0d0d0d; 
+      margin: 0; 
+      color: #f8f8f8; 
+      line-height: 1.6; 
+    }
+
+    header { 
+      padding: 2rem; 
+      text-align: center; 
+      background: linear-gradient(90deg, #ff2361, #eaf68d); 
+      color: #0d0d0d;
+    }
+
+    header h1 { 
+      margin: 0; 
+      font-size: 2.5rem; 
+      font-weight: bold; 
+    }
+
+    section { 
+      max-width: 1100px; 
+      margin: 2rem auto; 
+      padding: 1.5rem; 
+    }
+
+    h2 { 
+      font-size: 1.8rem; 
+      color: #ffcc70; 
+      border-bottom: 2px solid #d4af37; 
+      padding-bottom: .5rem; 
+    }
+
+    .podium {
+      display: flex; 
+      justify-content: justify; 
+      align-items: flex-end; 
+      gap: 2rem; 
+      margin: 2rem 0;
+    }
+
+    .food {
+      margin: 1.5rem 0;
+      background: #1a1a1a; 
+      border-radius: 1rem; 
+      padding: 1rem; 
+      text-align: center; 
+      flex: 1; 
+      transition: transform .3s;
+      box-shadow: 0 5px 15px rgba(255, 204, 112, 0.3);
+    }
+    .food:hover { transform: translateY(-8px); }
+    .food img {
+      width: 100%;
+      max-width: 300px;   
+      height: 200px;      
+      object-fit: cover;  
+      border-radius: .5rem;
+      display: block;
+      margin: .5rem auto;
+    }
+    .gold { order: 2; transform: scale(1.1); border: 2px solid gold; }
+    .silver { order: 1; border: 2px solid silver; }
+    .bronze { order: 3; border: 2px solid #cd7f32; }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .tab-btn {
+      background: #1a1a1a;
+      border: 2px solid #ffcc70;
+      color: #ffcc70;
+      padding: .5rem 1rem;
+      border-radius: .5rem;
+      cursor: pointer;
+      transition: all .3s;
+      font-size: 1rem;
+    }
+    .tab-btn:hover {
+      background: #ffcc70;
+      color: #0d0d0d;
+    }
+    .tab-btn.active {
+      background: linear-gradient(90deg, #ef61c7, #edf57f);
+      color: #0d0d0d;
+      font-weight: bold;
+    }
+
+    .tab-content {
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .tab-content.active {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card {
+      background: #1a1a1a; 
+      border-radius: .75rem; 
+      padding: 1rem; 
+      box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+      transition: transform .3s, box-shadow .3s;
+      text-align:justify;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(255,204,112,0.3);
+    }
+    .card img {
+      width: 100%; 
+      height: 180px; 
+      object-fit: cover; 
+      border-radius: .5rem; 
+      margin-bottom: .5rem;
+    }
+    .card h3 {
+      margin: .5rem 0;
+      color: #ffcc70;
+      text-align:center;
+    
+    }
+    .card p {
+      font-size: .9rem;
+      color: #ccc;
+      text-align:justify;
+    
+    }
+    
+    .back-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 0.8rem 1.2rem;
+    background: linear-gradient(90deg, #7e9ef7, #bcff70);
+    color: #0d0d0d;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    z-index: 1000; 
+    }
+
+    .back-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(255,204,112,0.4);
+    }
+
+    .footer {
+    background: #1a1a1a;
+    color: #aaa;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.9rem;
+    border-top: 1px solid #333;
+    margin-top: 40px;
+    }
+  
+    .footer p {
+    margin: 0;
+    }
+    
+  </style>
+
+</head>
+<body>
+   
+  <header>
+    <h1>Malaysia Food Recommendation</h1>
+    <p>Discover must-try Malaysian dishes loved by everyone!</p>
+  </header>
+
+  <section>
+    <h2>🥇 Top 3 Malaysian Dinner Dishes</h2>
+    <div class="podium">
+      <div class="food silver">
+        <h3>Bak Kut Teh</h3>
+        <img src="images/Bak Kut Teh.jpg" alt="Bak Kut Teh" />
+        <p>A flavorful herbal pork rib soup simmered with garlic, soy sauce, and Chinese herbs. Often enjoyed with rice and fried dough sticks.</p>
+      </div>
+      
+      <div class="food gold">
+        <h3>Rendang Ayam</h3>
+        <img src="images/Rendang Ayam.jpg" alt="Rendang Ayam" />
+        <p>A flavorful chicken dish slow-cooked in coconut milk, lemongrass, galangal, and a blend of spices. The chicken absorbs all the rich flavors as it simmers until tender, coated in a thick, aromatic, and slightly spicy gravy.</p>
+      </div>
+
+      <div class="food bronze">
+        <h3>Chicken Chettinad</h3>
+        <img src="images/Chicken Chettinad.webp" alt="Chicken Chettinad" />
+        <p>A fiery and aromatic chicken curry, famous for its bold use of freshly roasted spices, black pepper, and coconut. It has a rich, dark gravy.</p>
+      </div>
+      
+      
+    </div>
+
+    <h2>🍽 Other Delicious Malaysian Dinner Dishes</h2>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('malay')">Malay</button>
+      <button class="tab-btn" onclick="showTab('chinese')">Chinese</button>
+      <button class="tab-btn" onclick="showTab('indian')">Indian</button>
+    </div>
+
+    <!-- Malay -->
+    <div id="malay" class="tab-content active">
+
+      <div class="card">
+        <img src="images/Asam Pedas.jfif" alt="Asam Pedas">
+        <h3>Asam Pedas</h3>
+        <p>A classic Malay sour and spicy stew, usually made with fish like mackerel or stingray, simmered in a tamarind-based broth. The dish is flavored with chili, lemongrass, ginger flower, and aromatic herbs, giving it a bold, tangy, and fiery taste. </p>
+      </div>
+
+      <div class="card">
+        <img src="images/Sup Tulang (Beef Bone Soup).webp" alt="Sup Tulang (Beef Bone Soup)">
+        <h3>Sup Tulang (Beef Bone Soup)</h3>
+        <p>A hearty soup made with beef bones, potatoes, carrots, and fragrant spices, warming and comforting for dinner.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/Daging Masak Kicap.jpg" alt="Daging Masak Kicap">
+        <h3>Daging Masak Kicap</h3>
+        <p>A comforting Malay dish where beef is slow-cooked in a rich soy sauce gravy with onions, garlic, and ginger. The flavor is mildly sweet and savory, often enhanced with a touch of chili for spice.  </p>
+      </div>
+
+      <div class="card">
+        <img src="images/Sayur Lodeh.webp" alt="Sayur Lodeh">
+        <h3>Sayur Lodeh</h3>
+        <p>A comforting vegetable curry made with coconut milk, usually cooked with cabbage, long beans, carrots, and tofu. Mildly spiced, creamy, and perfect with steamed rice.</p>
+      </div>
+
+       <div class="card">
+        <img src="images/Ayam Masak Lemak Cili Api.jpg" alt="Ayam Masak Lemak Cili Api">
+        <h3>Ayam Masak Lemak Cili Api</h3>
+        <p>A rich, spicy Malay dish where chicken is simmered in coconut milk with turmeric and bird’s eye chilies, creating a creamy yet fiery curry. </p>
+      </div>
+
+      <div class="card">
+        <img src="images/Kerabu Mangga.jpg" alt="Kerabu Mangga">
+        <h3>Kerabu Mangga</h3>
+        <p>A refreshing mango salad tossed with chili, onions, dried shrimp, and lime juice. Sweet, sour, and spicy flavors make it a perfect side dish.</p>
+      </div>
+
+    </div>
+
+    <!-- Chinese -->
+    <div id="chinese" class="tab-content">
+
+      <div class="card">
+        <img src="images/Claypot Chicken Rice.webp" alt=" Claypot Chicken Rice">
+        <h3>Claypot Chicken Rice</h3>
+        <p>Fragrant rice cooked in a claypot with marinated chicken, Chinese sausage, and mushrooms, giving it a smoky aroma.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/Kampar Curry Chicken Bun.webp" alt="Kampar Curry Chicken Bun">
+        <h3>Kampar Curry Chicken Bun</h3>
+        <p>A large round bread bun that is baked until golden brown, with a flavorful curry chicken sealed inside. To eat, the bun is cut open to reveal the aromatic curry filling, and diners enjoy both the soft bread and the rich curry together.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/Fried Radish Cake.jpg" alt="Fried Radish Cake">
+        <h3>Fried Radish Cake</h3>
+        <p>Fried Radish Cake is steamed radish (turnip) cake cut into cubes and stir-fried with eggs, bean sprouts, preserved radish, and soy sauce. It’s savory, slightly crispy on the outside, and soft inside. </p>
+      </div>
+
+      <div class="card">
+        <img src="images/Satay Celup.jpg" alt="Satay Celup">
+        <h3>Satay Celup</h3>
+        <p>Satay Celup is a famous street food in Malacca where skewered meats, seafood, tofu, and vegetables are dipped into a communal boiling pot of rich, spicy satay peanut sauce. Unlike regular satay served with sauce on the side, here the ingredients are cooked directly in the sauce, absorbing the nutty, savory, and slightly sweet flavors.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/Salted Egg Yolk Fried Chicken.jpg" alt="Salted Egg Yolk Fried Chicken">
+        <h3>Salted Egg Yolk Fried Chicken</h3>
+        <p>Crispy fried chicken pieces coated in a golden, rich, and creamy salted egg yolk sauce. The dish combines the crunchiness of fried chicken with the savory, slightly sweet, and buttery flavor of salted egg yolk, often enhanced with curry leaves and chili for extra aroma. It’s a modern street food favorite that’s both indulgent and addictive.</p>
+      </div>
+      
+       <div class="card">
+        <img src="images/Claypot Yee Mee.jpg" alt="Claypot Yee Mee">
+        <h3>Claypot Yee Mee</h3>
+        <p>Springy yee mee (fried egg noodles) are cooked in a flavorful broth inside a claypot. The hot soup usually includes chicken, prawns, mushrooms, and leafy vegetables, topped with a raw egg that slowly cooks in the steaming broth. The claypot keeps the noodles warm until the very last bite, making it a favorite for dinner or supper.</p>
+      </div>
+    </div>
+
+    <!-- Indian -->
+    <div id="indian" class="tab-content">
+
+       <div class="card">
+        <img src="images/Idli with Sambar.avif" alt="Idli with Sambar ">
+        <h3>Idli with Sambar</h3>
+        <p>Soft, fluffy steamed rice and lentil cakes (idli) served with sambar, a tangy and spicy lentil-based vegetable stew, and a variety of chutneys like coconut or tomato.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/Paneer Butter Masala.webp" alt="Paneer Butter Masala">
+        <h3>Paneer Butter Masala</h3>
+        <p>A creamy and mildly spiced curry made with paneer (Indian cottage cheese) cooked in a rich tomato, butter, and cream sauce.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/Lamb Rogan Josh.jpg" alt="Lamb Rogan Josh">
+        <h3>Lamb Rogan Josh</h3>
+        <p>A signature Kashmiri dish made with tender lamb pieces slow-cooked in an aromatic gravy of yogurt, garlic, and spices like cardamom and cloves. It is flavorful but not overly spicy, making it a popular dinner dish with rice or naan. </p>
+      </div>
+
+      <div class="card">
+        <img src="images/Aloo Gobi.webp" alt="Aloo Gobi">
+        <h3>Aloo Gobi</h3>
+        <p>A dry curry made with potatoes (aloo) and cauliflower (gobi), sautéed with onions, tomatoes, turmeric, and spices. It’s a simple yet delicious vegetarian dish, often served with roti or paratha.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/Dal Tadka.jpg" alt="Dal Tadka">
+        <h3>Dal Tadka</h3>
+        <p>Yellow lentils cooked until soft and creamy, then topped with a sizzling tempering (tadka) of cumin, garlic, and chili fried in ghee.</p>
+      </div>
+      
+       <div class="card">
+        <img src="images/Prawn Masala.jfif" alt="Prawn Masala">
+        <h3>Prawn Masala</h3>
+        <p>Fresh prawns simmered in a thick onion-tomato gravy with curry leaves, chili, and spices. The dish is rich and flavorful, offering a perfect balance of heat and tanginess, often eaten with rice or chapati.</p>
+      </div>
+    </div>
+
+    </div>
+   
+    <a href="Malaysia Food.html" class="back-btn">⬅ Back to Main Page</a>
+
+    <footer class="footer">
+    <p>© 2025 Malaysia Food Guide. All rights reserved.</p>
+    </footer>
+
+  </section>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+        tab.style.display = "none";
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      const selectedTab = document.getElementById(tabId);
+      selectedTab.style.display = "grid";
+      setTimeout(() => selectedTab.classList.add('active'), 50);
+      event.target.classList.add('active');
+    }
+
+   
+  </script>
+  
+    <!-- Language Switcher Section -->
+    <div id="google_translate_element" style="text-align:center; margin: 30px 0;"></div>
+
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+        {
+            pageLanguage: 'en', 
+            includedLanguages: 'ms,zh-CN,ta,hi', 
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 
+        'google_translate_element'
+        );
+    }
+    </script>
+
+    <script type="text/javascript" 
+            src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+    </script>
+
+
+</body>
+</html>

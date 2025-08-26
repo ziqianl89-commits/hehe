@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant in Malaysia</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .category {
+      max-width: 1000px;
+      margin: auto;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .category h2 {
+      text-align: center;
+      color: #d62828;
+      margin-bottom: 30px;
+    }
+    .restaurant-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .restaurant {
+      width: 220px;
+      text-align: center;
+    }
+    .restaurant img {
+      width: 220px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .restaurant-name {
+      margin-top: 10px;
+      font-size: 1em;
+      font-weight: bold;
+      color: #333;
+    }
+    a {
+      text-decoration: none;
+    }
+    @media (max-width: 600px) {
+      .restaurant {
+        width: 100%;
+      }
+      .restaurant img {
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    /* === Colorful line background (added) === */
+    html, body {
+      min-height: 100%;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+
+      background: repeating-linear-gradient(
+        45deg,
+        #ff4d4d,
+        #ff4d4d 4px,
+        #ffcc00 4px,
+        #ffcc00 8px,
+        #33cc33 8px,
+        #33cc33 12px,
+        #3399ff 12px,
+        #3399ff 16px,
+        #cc33ff 16px,
+        #cc33ff 20px
+      );
+      opacity: 0.5; /* softer look */
+     }
+
+header {
+  text-align: center;
+  padding: 15px 40px;
+  background: #f76d31;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+header.sticky {
+  background: #000000;
+  padding: 10px 40px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover,
+nav a.active {
+  text-decoration: underline;
+  color: yellow;
+}
+
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    background: #ff7034;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    display: none;
+    padding: 20px 0;
+  }
+
+  nav ul.show {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: white;
+  }
+}
+
+@media (min-width: 769px) {
+  .menu-toggle {
+    display: none;
+  }
+}
+
+  </style>
+</head>
+<body>
+    <header id="top">
+        <h1>🍴 EXPLORE OUR STREET FOOD</h1>
+        <div class="menu-toggle">☰</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="top food.html">Top 3 Food of Malaysia</a></li>
+                <li><a href="Dining_Out_Tips.html">Dining Out Tips</a></li>
+                <li><a href="Malaysia Food.html">Malaysian Dining Culture Guide</a></li>
+                <li><a href="Michelin.html">Michelin Restaurant</a></li>
+                <li><a href="Non-Michelin.html">Non Michelin Restaurant</a></li>
+                <li><a href="Food.html">Food Community</a></li>
+                <li><a href="AboutUs.html">About Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+  <div class="category">
+    <h2>Chinese Cuisine</h2>
+    <div class="restaurant-grid">
+
+     <div class="restaurant">
+      <a href="https://www.placesandfoods.com/2023/01/restoran-kim-lian-kee-hokkien-mee-petaling-street.html" target="_blank">
+        <img src="images/image21.jpg" alt="Kim Lian Kee">
+      </a>
+      <div class="restaurant-name">Kim Lian Kee</div>
+    </div>
+  </div>
+</div>
+
+   <div class="category">
+    <h2>Malay Cuisine</h2>
+    <div class="restaurant-grid">
+
+     <div class="restaurant">
+      <a href="https://sethlui.com/village-park-restaurant-malaysia/" target="_blank">
+        <img src="images/image17.jpg" alt="Village Park Restaurant">
+      </a>
+      <div class="restaurant-name">Village Park Restaurant</div>
+    </div>
+
+     <div class="restaurant">
+      <a href="https://www.bangsarbabe.com/2022/03/nasi-kandar-saddam-kuala-lumpur.html" target="_blank">
+        <img src="images/image18.jpg" alt="Nasi Kandar Saddam">
+      </a>
+      <div class="restaurant-name">Nasi Kandar Saddam</div>
+    </div>
+
+    <div class="restaurant">
+     <a href="https://banglo289.my/about/" target="_blank">
+        <img src="images/image19.jpg" alt="Banglo 289">
+      </a>
+      <div class="restaurant-name">Banglo 289</div>
+    </div>
+  </div>
+</div>
+
+  <div class="category">
+  <h2>Indian Cuisine</h2>
+  <div class="restaurant-grid">
+    <div class="restaurant">
+      <a href="https://mamaknearmes.my/original-penang-kayu-nasi-kandar-kota-damansara/" target="_blank">
+        <img src="images/image20.jpg" alt="Original Penang Kayu Nasi Kandar">
+      </a>
+      <div class="restaurant-name">Original Penang Kayu Nasi Kandar</div>
+    </div>
+  </div> 
+</div> 
+
+<div class="category">
+  <h2>Local Streetfood</h2>
+  <div class="restaurant-grid">
+    <div class="restaurant">
+      <a href="https://www.livinmalaysia.com/post/street-food-kuala-lumpur-complete-guide-to-the-best-street-food-in-kl-2025?utm_source=chatgpt.com" target="_blank">
+        <img src="images/streetfood.jpg" alt="Best Street Food in Kuala Lumpur">
+      </a>
+      <div class="restaurant-name">Best Street Food in Kuala Lumpur (2025 Guide)</div>
+    </div>
+  </div> 
+</div> 
+
+<script>
+  window.addEventListener("scroll", () => {
+    const header = document.querySelector("header");
+    header.classList.toggle("sticky", window.scrollY > 50);
+  });
+
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navLinks = document.querySelector("nav ul");
+
+  menuToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    navLinks.classList.toggle("show");
+  });
+
+  document.addEventListener("click", (e) => {
+    if(navLinks.classList.contains("show") && !navLinks.contains(e.target) && e.target !== menuToggle) {
+      navLinks.classList.remove("show");
+    }
+  });
+
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("show");
+    });
+  });
+
+  const currentPage = decodeURIComponent(window.location.pathname.split("/").pop().toLowerCase());
+  document.querySelectorAll("nav a").forEach(link => {
+    if (link.getAttribute("href").toLowerCase() === currentPage) {
+      link.classList.add("active");
+    }
+  });
+
+  document.querySelectorAll('.restaurant').forEach(function(card) {
+    card.addEventListener('click', function() {
+      const name = card.querySelector('.restaurant-name')?.textContent;
+      if (name) {
+        let saved = JSON.parse(localStorage.getItem('bookmarkedRestaurants')) || [];
+        if (!saved.includes(name)) {
+          saved.push(name);
+          localStorage.setItem('bookmarkedRestaurants', JSON.stringify(saved));
+          console.log(`Bookmarked: ${name}`);
+        } else {
+          console.log(`${name} is already bookmarked.`);
+        }
+      }
+    });
+  });
+
+  console.log("Your bookmarked restaurants:", JSON.parse(localStorage.getItem('bookmarkedRestaurants')) || []);
+</script>
+
+</body>
+</html>
+

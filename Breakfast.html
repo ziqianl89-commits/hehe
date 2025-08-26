@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Top Malaysian Food Recommendations</title>
+  <style>
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: #0d0d0d; 
+      margin: 0; 
+      color: #f8f8f8; 
+      line-height: 1.6; 
+    }
+
+    header { 
+      padding: 2rem; 
+      text-align: center; 
+      background: linear-gradient(90deg, #8ea6f6, #ffcc70); 
+      color: #0d0d0d;
+    }
+
+    header h1 { 
+      margin: 0; 
+      font-size: 2.5rem; 
+      font-weight: bold; 
+    }
+
+    section { 
+      max-width: 1100px; 
+      margin: 2rem auto; 
+      padding: 1.5rem; 
+    }
+
+    h2 { 
+      font-size: 1.8rem; 
+      color: #ffcc70; 
+      border-bottom: 2px solid #d4af37; 
+      padding-bottom: .5rem; 
+    }
+
+    .podium {
+      display: flex; 
+      justify-content: center; 
+      align-items: flex-end; 
+      gap: 2rem; 
+      margin: 2rem 0;
+    }
+
+    .food {
+      margin: 1.5rem 0;
+      background: #1a1a1a; 
+      border-radius: 1rem; 
+      padding: 1rem; 
+      text-align: center; 
+      flex: 1; 
+      transition: transform .3s;
+      box-shadow: 0 5px 15px rgba(255, 204, 112, 0.3);
+    }
+    .food:hover { transform: translateY(-8px); }
+    .food img {
+      width: 100%;
+      max-width: 300px;   
+      height: 200px;      
+      object-fit: cover;  
+      border-radius: .5rem;
+      display: block;
+      margin: .5rem auto;
+    }
+    .gold { order: 2; transform: scale(1.1); border: 2px solid gold; }
+    .silver { order: 1; border: 2px solid silver; }
+    .bronze { order: 3; border: 2px solid #cd7f32; }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .tab-btn {
+      background: #1a1a1a;
+      border: 2px solid #ffcc70;
+      color: #ffcc70;
+      padding: .5rem 1rem;
+      border-radius: .5rem;
+      cursor: pointer;
+      transition: all .3s;
+      font-size: 1rem;
+    }
+    .tab-btn:hover {
+      background: #ffcc70;
+      color: #0d0d0d;
+    }
+    .tab-btn.active {
+      background: linear-gradient(90deg, #ff87f5, #ffcc70);
+      color: #0d0d0d;
+      font-weight: bold;
+    }
+
+    .tab-content {
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .tab-content.active {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card {
+      background: #1a1a1a; 
+      border-radius: .75rem; 
+      padding: 1rem; 
+      box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+      transition: transform .3s, box-shadow .3s;
+      text-align:justify;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(255,204,112,0.3);
+    }
+    .card img {
+      width: 100%; 
+      height: 180px; 
+      object-fit: cover; 
+      border-radius: .5rem; 
+      margin-bottom: .5rem;
+    }
+    .card h3 {
+      margin: .5rem 0;
+      color: #ffcc70;
+      text-align:center;
+    
+    }
+    .card p {
+      font-size: .9rem;
+      color: #ccc;
+      text-align:justify;
+    
+    }
+    
+    .back-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 0.8rem 1.2rem;
+    background: linear-gradient(90deg, #ed6262, #ffcc70);
+    color: #0d0d0d;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    z-index: 1000; /* ensures it stays above other content */
+    }
+
+    .back-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(255,204,112,0.4);
+    }
+
+  .footer {
+  background: #1a1a1a;
+  color: #aaa;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 0.9rem;
+  border-top: 1px solid #333;
+  margin-top: 40px;
+  }
+  
+  .footer p {
+  margin: 0;
+  }
+    
+  </style>
+
+</head>
+<body>
+   
+  <header>
+    <h1>Malaysia Food Recommendation</h1>
+    <p>Discover must-try Malaysian dishes loved by everyone!</p>
+  </header>
+
+  <section>
+    <h2>🥇 Top 3 Malaysian Breakfast Dishes</h2>
+    <div class="podium">
+      <div class="food silver">
+        <h3>Nasi Lemak</h3>
+        <img src="images/nasi lemak1.jpg" alt="Nasi Lemak" />
+        <p>Fragrant coconut rice with sambal, crispy anchovies, peanuts, cucumber, and egg.</p>
+      </div>
+      <div class="food gold">
+        <h3>Curry Mee</h3>
+        <img src="images/Currymee.jpg" alt="Curry Mee" />
+        <p>A bowl of noodle soup with bean sprout, coagulated pork blood, shrimp, fish, chicken with a taste that only the cultural mix can bring: coconut milk, sambal, mint, curry spices.</p>
+      </div>
+      <div class="food bronze">
+        <h3>Roti Canai</h3>
+        <img src="images/roticanai1.jpg" alt="Roti Canai" />
+        <p>A flaky, buttery flatbread usually served with dhal curry or chicken curry.</p>
+      </div>
+    </div>
+
+    <h2>🍽 Other Delicious Malaysian Breakfast Dishes</h2>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('malay')">Malay</button>
+      <button class="tab-btn" onclick="showTab('chinese')">Chinese</button>
+      <button class="tab-btn" onclick="showTab('indian')">Indian</button>
+    </div>
+
+    <!-- Malay -->
+    <div id="malay" class="tab-content active">
+
+      <div class="card">
+        <img src="images/nasi dagang.webp" alt="Nasi Dagang">
+        <h3>Nasi Dagang</h3>
+        <p>A blend of white rice and glutinous rice served with tuna curry and pickled vegetables.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/nasi kerabu.jpg" alt="Nasi Kerabu">
+        <h3>Nasi Kerabu</h3>
+        <p>Striking blue rice from butterfly pea flowers, nasi kerabu is a Kelantanese dish served with herbs, salted egg, fried fish or chicken, and sambal.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/laksa perlis.jpg" alt="Laksa Perlis">
+        <h3>Laksa Perlis</h3>
+        <p>Laksa with fish-based gravy, served with ulam and kuih spera or pulut udang.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/kek-Lapis.jpg" alt="Kek Lapis Sarawak">
+        <h3>Kek Lapis Sarawak</h3>
+        <p>It is a layered cake that is arranged geometrically and is very colorful. The cake has a rich buttery flavor with a hint of vanilla. It’s perfectly moist and fluffy, but takes a lot of patience to make and is often expensive to buy.</p>
+      </div>
+
+       <div class="card">
+        <img src="images/apam.jpg" alt="Apam Balik">
+        <h3>Apam Balik</h3>
+        <p>Apam Balik is a pancake folded in half with delicious filling in between the soft layers. There are often a variety of fillings available, such as sweet corn, crushed peanuts, grated cheese, sesame, or condensed milk.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/Longtong.webp" alt="Lontong">
+        <h3>Lontong</h3>
+        <p>A comforting vegetable stew eaten with compressed rice cakes. Cubes of lontong (rice cakes compressed in a banana leaf) served in a flavourful, mildly spicy vegetable curry gravy (sayur lodeh).</p>
+      </div>
+
+    </div>
+
+    <!-- Chinese -->
+    <div id="chinese" class="tab-content">
+
+      <div class="card">
+        <img src="images/dimsum.jpg" alt="Dim Sum">
+        <h3>Dim Sum</h3>
+        <p>Dim Sum is a collection of bite-sized Cantonese delicacies such as har gow (shrimp dumplings), siu mai (pork or shrimp dumplings), and char siu bao (barbecue pork buns), often served with Chinese tea.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/kayaegg.jpg" alt="Kaya Toast">
+        <h3>Kaya Toast With Soft Boiled Egg</h3>
+        <p>Kopitiam classic includes charcoal-grilled toast with kaya, soft-boiled eggs, and strong local coffee or tea.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/char kuey teow.jpg" alt="Char Kuey Teow">
+        <h3>Char Kuey Teow</h3>
+        <p>Wok-fried rice noodles or yellow noodles with seafood, eggs, bean sprouts, and dark soy sauce.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/cheongfun.jpg" alt="Chee Cheong Fun">
+        <h3>Chee Cheong Fun</h3>
+        <p>Steamed flat rice rolls topped with sweet sauce, chilli, or prawn paste and sesame seeds.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/Congee.jpg" alt="Porridge">
+        <h3>Porridge (Congee)</h3>
+        <p>Rice porridge served plain or with toppings like shredded chicken, century egg, or fried shallots.</p>
+      </div>
+      
+       <div class="card">
+        <img src="images/youtiao.jpg" alt="You Tiao">
+        <h3>Yau Char Kwai (You Tiao)</h3>
+        <p>Chinese deep-fried dough sticks, often dipped into porridge, soy milk.</p>
+      </div>
+    </div>
+
+    <!-- Indian -->
+    <div id="indian" class="tab-content">
+
+      <div class="card">
+        <img src="images/tosai.jfif" alt="Tosai">
+        <h3>Tosai (Dosa)</h3>
+        <p>Tosai is a thin, crispy, and slightly tangy fermented crepe from South Indian cuisine, made from a batter of rice and lentils, and is traditionally served with sambar and coconut chutney.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/naan.jpg" alt="Naan">
+        <h3>Naan</h3>
+        <p>Naan is a soft, fluffy, and chewy leavened flatbread, traditionally baked in a tandoor (clay oven), and is a staple of North Indian and Pakistani cuisines.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/rajma.jpg" alt="Rajma">
+        <h3>Rajma</h3>
+        <p>Rajma consists red kidney beans simmered in a thick, flavorful gravy of tomatoes, onions, garlic, ginger, and aromatic spices like cumin, coriander, and garam masala. It is typically served steamed rice or with roti.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/Baingan Bharta.jpg" alt="Baingan Bharta">
+        <h3>Baingan Bharta</h3>
+        <p>Baingan Bharta is a smoky, flavorful North Indian dish made from roasted eggplant that is mashed and cooked with tomatoes, onions, garlic, spices, and fresh herbs.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/somasa.webp" alt="Samosa">
+        <h3>Samosa</h3>
+        <p>Samosa is a deep-fried, crispy pastry filled with a savory mixture of spiced potatoes, peas, and sometimes meat, commonly enjoyed as a popular snack across India and South Asia.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/appam.jpg" alt="Appam">
+        <h3>Appam</h3>
+        <p>Appam is a soft, fluffy, bowl-shaped fermented rice pancake from South India, with a crispy lace-edged rim and a slightly sweet taste, traditionally served with vegetable stew, curry, or coconut milk.</p>
+      </div>
+
+    </div>
+   
+    <a href="Malaysia Food.html" class="back-btn">⬅ Back to Main Page</a>
+
+    <footer class="footer">
+    <p>© 2025 Malaysia Food Guide. All rights reserved.</p>
+    </footer>
+
+  </section>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+        tab.style.display = "none";
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      const selectedTab = document.getElementById(tabId);
+      selectedTab.style.display = "grid";
+      setTimeout(() => selectedTab.classList.add('active'), 50);
+      event.target.classList.add('active');
+    }
+
+   
+  </script>
+   <!-- Language Switcher Section -->
+    <div id="google_translate_element" style="text-align:center; margin: 30px 0;"></div>
+
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+        {
+            pageLanguage: 'en', 
+            includedLanguages: 'ms,zh-CN,ta,hi', 
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 
+        'google_translate_element'
+        );
+    }
+    </script>
+
+    <script type="text/javascript" 
+            src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+    </script>
+
+</body>
+</html>
